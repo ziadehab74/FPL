@@ -66,6 +66,9 @@ input{font:inherit;padding:9px 10px;border-radius:6px;border:1px solid var(--lin
 .fm{color:var(--muted);font-size:.85rem}
 .cd{font-weight:700;font-size:1.1rem;color:var(--accent);margin:-6px 0 14px}
 .chip.lv{background:#16221b;color:#fff;font-weight:700}
+label.pk{position:relative}
+.sg{display:none;position:absolute;top:100%;right:0;left:0;z-index:5;background:var(--surface);border:1px solid var(--line);border-radius:6px;max-height:290px;overflow:auto;box-shadow:0 6px 18px rgba(0,0,0,.25);color:var(--ink)}
+.op{padding:8px 10px;border-bottom:1px solid var(--line);cursor:pointer}.op small{display:block;color:var(--muted)}.op:hover{background:var(--bg)}
 </style>
 </head>
 <body>
@@ -79,12 +82,13 @@ input{font:inherit;padding:9px 10px;border-radius:6px;border:1px solid var(--lin
       <button role="tab" aria-selected="false" data-t="lg">الدوري الخاص</button>
       <button role="tab" aria-selected="false" data-t="fdr">صعوبة المباريات</button>
       <button role="tab" aria-selected="false" data-t="cmp">مقارنة لاعبين</button>
+      <button role="tab" aria-selected="false" data-t="df">لاعبين مظلومين</button>
     </div>
     <section id="fdr" hidden><div class="scroll"><table id="fdrT"></table></div></section>
     <section id="cmp" hidden>
       <div class="row">
-        <label>اللاعب الأول<input id="p1" list="plist" autocomplete="off"></label>
-        <label>اللاعب التاني<input id="p2" list="plist" autocomplete="off"></label>
+        <label class="pk">اللاعب الأول<input id="p1" autocomplete="off" placeholder="ابحث بالاسم أو الفريق"><div class="sg" id="sg1"></div></label>
+        <label class="pk">اللاعب التاني<input id="p2" autocomplete="off" placeholder="ابحث بالاسم أو الفريق"><div class="sg" id="sg2"></div></label>
       </div>
       <datalist id="plist"></datalist>
       <div class="card"><div class="cmp" id="cmpOut"></div><div class="verdict" id="verdict"></div><div class="warn" id="warn"></div></div>
@@ -109,6 +113,14 @@ input{font:inherit;padding:9px 10px;border-radius:6px;border:1px solid var(--lin
       </div>
       <p class="sub">الصق رابط صفحة الدوري من موقع FPL أو اكتب الرقم اللي بعد leagues/. بيدعم الدوريات الكلاسيك بس.</p>
       <div id="lgOut"></div>
+    </section>
+    <section id="df" hidden>
+      <div class="row">
+        <label>المركز<select id="dpos"><option value="0">الكل</option><option value="1">حارس</option><option value="2">مدافع</option><option value="3">وسط</option><option value="4">مهاجم</option></select></label>
+        <label>أقصى سعر<select id="dpr"><option value="99">أي سعر</option><option value="5">5.0</option><option value="6">6.0</option><option value="7">7.0</option><option value="8">8.0</option><option value="10">10.0</option></select></label>
+      </div>
+      <p class="sub">لاعبين ملكيتهم أقل من ١٠٪ وفورمتهم ومبارياتهم الجاية كويسة، ومتاحين للعب.</p>
+      <div class="card" id="dfOut"></div>
     </section>
   </div>
   <div class="err" id="err" hidden></div>
@@ -173,7 +185,8 @@ function init(b,fx){
    ['الفورمة',function(p){return +p.form},'',1],['xG لكل ٩٠ دقيقة',function(p){return +p.expected_goals_per_90},'',1],
    ['xA لكل ٩٠ دقيقة',function(p){return +p.expected_assists_per_90},'',1],['الملكية %',function(p){return +p.selected_by_percent},'',0],
    ['صعوبة المباريات',function(p){return +(fdrAvg[p.team]).toFixed(1)},'',-1]];
-  function score(p){return +p.form*1.6+(+p.expected_goals_per_90+ +p.expected_assists_per_90)*8+(4-fdrAvg[p.team])*1.5}
+  function score(p){var t=+p.expected_goals_per_90+ +p.expected_assists_per_90,d=p.element_type<=2;
+    return +p.form*1.6+t*(d?14:8)+(d?(2-(+p.expected_goals_conceded_per_90||1.2))*2:0)+(4-fdrAvg[p.team])*1.5}
   function cmp(){
     var a=key[i1.value],c=key[i2.value],out=document.getElementById('cmpOut'),v=document.getElementById('verdict'),w=document.getElementById('warn');
     if(!a||!c){out.innerHTML='';v.textContent='اختار لاعبين من القائمة (ابدأ اكتب اسم اللاعب).';w.textContent='';return}
@@ -189,7 +202,18 @@ function init(b,fx){
     var n=[a,c].filter(function(p){return p.news}).map(function(p){return p.web_name+': '+p.news}).join(' | ');
     w.textContent=(a.element_type!==c.element_type?'تنبيه: اللاعبين في مراكز مختلفة فمقارنة xG مش عادلة. ':'')+(n?'أخبار: '+n:'');
   }
-  i1.oninput=i2.oninput=cmp;cmp();
+  var byPts=pl.slice().sort(function(a,b){return b.total_points-a.total_points});
+  function picker(inp,box){
+    function show(){var q=key[inp.value]?'':inp.value.trim().toLowerCase();
+      var r=byPts.filter(function(p){return !q||(p.first_name+' '+p.second_name+' '+p.web_name+' '+teams[p.team].name+' '+teams[p.team].short_name).toLowerCase().indexOf(q)>=0}).slice(0,8);
+      box.innerHTML=r.length?r.map(function(p){return '<div class="op" data-k="'+esc(p._k)+'"><b>'+esc(p.web_name)+'</b><small>'+esc(teams[p.team].short_name)+' · '+POS[p.element_type]+' · £'+p.now_cost/10+' · '+p.total_points+' نقطة</small></div>'}).join(''):'<div class="op">مفيش نتائج</div>';
+      box.style.display='block'}
+    inp.onfocus=function(){inp.select();show()};
+    inp.oninput=show;
+    box.onclick=function(e){var o=e.target.closest('.op');if(!o||!o.dataset.k)return;inp.value=o.dataset.k;box.style.display='none';cmp()};
+    document.addEventListener('click',function(e){if(e.target!==inp&&!box.contains(e.target))box.style.display='none'});
+  }
+  picker(i1,document.getElementById('sg1'));picker(i2,document.getElementById('sg2'));cmp();
 
   // تغير الأسعار
   var net=function(p){return p.transfers_in_event-p.transfers_out_event};
@@ -325,6 +349,13 @@ function init(b,fx){
     if(/^\d{1,9}$/.test(v)){lid.value=v;loadLeague(v)}else document.getElementById('lgOut').innerHTML='<div class="err">اكتب رقم الدوري أو الصق رابطه.</div>'};
   try{var sl=localStorage.getItem('fplLeagueId');if(sl)lid.value=sl}catch(e){}
 
+  function dfRender(){
+    var pos=+document.getElementById('dpos').value,mx=+document.getElementById('dpr').value*10;
+    var r=pl.filter(function(p){return avail(p)&&+p.selected_by_percent<10&&(!pos||p.element_type===pos)&&p.now_cost<=mx&&p.minutes>=Math.max(1,ev.id-1)*60}).sort(function(a,b){return score(b)-score(a)}).slice(0,10);
+    document.getElementById('dfOut').innerHTML=r.map(function(p){
+      return '<div class="pl"><div class="n">'+esc(p.web_name)+'<small>'+esc(teams[p.team].name)+' · '+POS[p.element_type]+' · £'+p.now_cost/10+' · ملكية '+p.selected_by_percent+'%</small></div><div class="chips"><span class="chip d'+Math.round(fdrAvg[p.team])+'">صعوبة '+fdrAvg[p.team].toFixed(1)+'</span><span class="chip" style="background:var(--line)">فورمة '+p.form+'</span></div></div>'}).join('')||'<p>مفيش نتائج بالفلاتر دي.</p>';
+  }
+  document.getElementById('dpos').onchange=document.getElementById('dpr').onchange=dfRender;dfRender();
   var tabs=document.querySelectorAll('.tabs button');
   tabs.forEach(function(t){t.onclick=function(){tabs.forEach(function(x){x.setAttribute('aria-selected',x===t);document.getElementById(x.dataset.t).hidden=x!==t})}});
 }
