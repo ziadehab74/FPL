@@ -204,17 +204,17 @@ function init(b,fx){
   function mins(p){return Math.min(1,p.minutes/(90*Math.max(1,ev.id-1)))}
   function spv(p){return Math.min(10,(p.penalties_order===1?4:p.penalties_order===2?1.5:0)+(p.corners_and_indirect_freekicks_order>=1&&p.corners_and_indirect_freekicks_order<=2?3:0)+(p.direct_freekicks_order===1?3:0))}
   var MET=[
-   {k:'ep',n:'النقاط المتوقعة للجولة الجاية (FPL)',w:20,f:function(p){return nn(p.ep_next)},s:function(p){return nn(p.ep_next).toFixed(1)}},
-   {k:'form',n:'الفورمة',w:15,f:function(p){return nn(p.form)},s:function(p){return nn(p.form)}},
-   {k:'ppg',n:'متوسط النقاط في المباراة',w:10,f:function(p){return nn(p.points_per_game)},s:function(p){return nn(p.points_per_game)}},
-   {k:'xgi',n:'xGI لكل ٩٠ دقيقة',w:12,f:function(p){return nn(p.expected_goal_involvements_per_90)},s:function(p){return nn(p.expected_goal_involvements_per_90).toFixed(2)}},
-   {k:'def',n:'xGC لكل ٩٠ (الأقل أحسن)',w:8,d:1,f:function(p){return -nn(p.expected_goals_conceded_per_90)},s:function(p){return nn(p.expected_goals_conceded_per_90).toFixed(2)}},
-   {k:'ict',n:'مؤشر ICT لكل ٩٠',w:8,f:function(p){return p90(p,nn(p.ict_index))},s:function(p){return p90(p,nn(p.ict_index)).toFixed(1)}},
-   {k:'bps',n:'نقاط BPS لكل ٩٠',w:5,f:function(p){return p90(p,nn(p.bps))},s:function(p){return p90(p,nn(p.bps)).toFixed(1)}},
-   {k:'fix',n:'سهولة مباريات ٣ جولات جاية',w:15,f:function(p){return fixS(p.team)},s:function(p){return fixS(p.team).toFixed(0)}},
-   {k:'min',n:'ثبات الدقايق',w:10,f:mins,s:function(p){return Math.round(mins(p)*100)+'%'}},
-   {k:'sp',n:'الجزاءات والكرات الثابتة',w:5,raw:1,f:spv,s:function(p){return spv(p)>0?'بيضرب':'لا'}},
-   {k:'val',n:'القيمة مقابل السعر',w:5,f:function(p){return p.total_points/(p.now_cost/10)},s:function(p){return (p.total_points/(p.now_cost/10)).toFixed(1)+' نقطة/£'}}
+   {k:'ep',n:'النقاط المتوقعة للجولة الجاية (FPL)',w:10,f:function(p){return nn(p.ep_next)},s:function(p){return nn(p.ep_next).toFixed(1)}},
+   {k:'form',n:'الفورمة',w:8,f:function(p){return nn(p.form)},s:function(p){return nn(p.form)}},
+   {k:'ppg',n:'متوسط النقاط في المباراة',w:5,f:function(p){return nn(p.points_per_game)},s:function(p){return nn(p.points_per_game)}},
+   {k:'xgi',n:'xGI لكل ٩٠ دقيقة',w:6,f:function(p){return nn(p.expected_goal_involvements_per_90)},s:function(p){return nn(p.expected_goal_involvements_per_90).toFixed(2)}},
+   {k:'def',n:'xGC لكل ٩٠ (الأقل أحسن)',w:4,d:1,f:function(p){return -nn(p.expected_goals_conceded_per_90)},s:function(p){return nn(p.expected_goals_conceded_per_90).toFixed(2)}},
+   {k:'ict',n:'مؤشر ICT لكل ٩٠',w:3,f:function(p){return p90(p,nn(p.ict_index))},s:function(p){return p90(p,nn(p.ict_index)).toFixed(1)}},
+   {k:'bps',n:'نقاط BPS لكل ٩٠',w:2,f:function(p){return p90(p,nn(p.bps))},s:function(p){return p90(p,nn(p.bps)).toFixed(1)}},
+   {k:'fix',n:'سهولة مباريات ٣ جولات جاية (الأعلى أسهل)',w:30,f:function(p){return fixS(p.team)},s:function(p){return fixS(p.team).toFixed(0)}},
+   {k:'min',n:'ثبات الدقايق',w:20,f:mins,s:function(p){return Math.round(mins(p)*100)+'%'}},
+   {k:'sp',n:'الجزاءات والكرات الثابتة',w:2,raw:1,f:spv,s:function(p){return spv(p)>0?'بيضرب':'لا'}},
+   {k:'val',n:'القيمة مقابل السعر',w:15,f:function(p){return p.total_points/(p.now_cost/10)},s:function(p){return (p.total_points/(p.now_cost/10)).toFixed(1)+' نقطة/£'}}
   ];
   function rate(p){if(rc[p.id])return rc[p.id];var tw=0,ts=0,parts={};
     MET.forEach(function(m){if(m.d&&p.element_type>2)return;
@@ -234,7 +234,7 @@ function init(b,fx){
     out.innerHTML=s;
     if(a===c){v.textContent='اختار لاعبين مختلفين.';w.textContent='';return}
     var best=score(a)>=score(c)?a:c,oth=best===a?c:a;
-    v.textContent='الترشيح: '+best.web_name+' (تقييم '+rate(best).tot.toFixed(1)+' من ١٠ مقابل '+rate(oth).tot.toFixed(1)+' لـ '+oth.web_name+'). التقييم مبني على ١٠ مقاييس: النقاط المتوقعة والفورمة وxGI والمباريات الجاية وغيرها.';
+    v.textContent='الترشيح: '+best.web_name+' (تقييم '+rate(best).tot.toFixed(1)+' من ١٠ مقابل '+rate(oth).tot.toFixed(1)+' لـ '+oth.web_name+'). التقييم مبني على ١١ مقياس، أهمها المباريات الجاية ثم ثبات الدقايق ثم القيمة مقابل السعر.';
     var n=[a,c].filter(function(p){return p.news}).map(function(p){return p.web_name+': '+p.news}).join(' | ');
     w.textContent=(a.element_type!==c.element_type?'تنبيه: اللاعبين في مراكز مختلفة فمقارنة xG مش عادلة. ':'')+(n?'أخبار: '+n:'');
   }
