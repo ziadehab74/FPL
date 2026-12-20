@@ -8,13 +8,11 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap">
 <style>
-:root{--bg:#f1f4f2;--surface:#fff;--ink:#16221b;--muted:#5d6b63;--line:#d6ded9;--accent:#1c7c43;--accent-ink:#fff;--accent-soft:rgba(28,124,67,.1);
---d1:#2e9e5b;--d2:#9bd3a8;--d3:#e9e3b4;--d4:#f0a97a;--d5:#d9534f;--dk:#16221b;--d5k:#fff;--d1k:#fff;--up:#1c7c43;--down:#c0392b;--warn:#c78618;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#111815;--surface:#1a2420;--ink:#e8efea;--muted:#9aa9a0;--line:#2c3a34;--accent:#4cc27c;--accent-ink:#0d1a12;--accent-soft:rgba(76,194,124,.14);
---d2:#2f6b44;--d3:#6b6637;--d4:#8c5530;--dk:#e8efea;--up:#4cc27c;--down:#ef7b6e;--warn:#e5ad45;color-scheme:dark}}
+:root{--bg:#111815;--surface:#1a2420;--ink:#e8efea;--muted:#9aa9a0;--line:#2c3a34;--accent:#4cc27c;--accent-ink:#0d1a12;--accent-soft:rgba(76,194,124,.14);
+--d1:#2e9e5b;--d2:#2f6b44;--d3:#6b6637;--d4:#8c5530;--d5:#d9534f;--dk:#e8efea;--d5k:#fff;--d1k:#fff;--up:#4cc27c;--down:#ef7b6e;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Readex Pro',Tahoma,Arial,sans-serif;line-height:1.7}
-.wrap{max-width:940px;margin:0 auto;padding:20px 16px 56px}
+.wrap{max-width:940px;margin:0 auto;padding:20px 16px 48px}
 h1{font-size:1.5rem;margin:8px 0 4px}h2{font-size:1.08rem;margin:0 0 10px}
 .sub{color:var(--muted);margin:0 0 14px;font-size:.92rem}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -33,8 +31,7 @@ td.avg{text-align:center;font-weight:700}
 .row label{flex:1 1 180px;display:flex;flex-direction:column;font-size:.85rem;color:var(--muted);gap:4px}
 input,select{font:inherit;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
-.go,.btn{font:inherit;padding:9px 14px;border-radius:8px;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer;font-weight:700;transition:transform .12s ease,opacity .15s ease}
-.go:active,.btn:active{transform:scale(.98)}
+.go,.btn{font:inherit;padding:9px 14px;border-radius:8px;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer;font-weight:700}
 .btn.sec{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
 .btn.sm{padding:6px 11px;font-size:.82rem;border-radius:7px}
 .btn.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
@@ -51,13 +48,11 @@ input,select{font:inherit;padding:9px 10px;border-radius:8px;border:1px solid va
 .chips{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
 .chip{font-size:.74rem;padding:2px 6px;border-radius:5px;white-space:nowrap}
 .chip.blank{background:var(--line);color:var(--muted)}
-.chip.lv{background:#16221b;color:#fff;font-weight:700}
-.stats{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px}.stats div{font-size:.8rem;color:var(--muted);background:var(--bg);border:1px solid var(--line);padding:8px 12px;border-radius:10px;min-width:110px}.stats b{display:block;font-size:1.05rem;color:var(--ink)}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}.stats div{font-size:.8rem;color:var(--muted);background:var(--bg);border:1px solid var(--line);padding:8px 14px;border-radius:10px;min-width:104px;text-align:center}.stats b{display:block;font-size:1.05rem;color:var(--ink)}
 .pitch{background:repeating-linear-gradient(180deg,#2f8f55 0,#2f8f55 56px,#2a834e 56px,#2a834e 112px);border:2px solid rgba(255,255,255,.72);border-radius:14px;padding:16px 6px;display:flex;flex-direction:column;gap:14px;position:relative;margin-top:10px}
 .pitch:before{content:'';position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px 0 0 -37px;border:2px solid rgba(255,255,255,.35);border-radius:50%}
 .pr{display:flex;justify-content:space-around;position:relative;z-index:1;flex-wrap:wrap;gap:6px}
 .pp{width:80px;text-align:center;cursor:pointer;position:relative}
-.pp.sim .pn{outline:2px solid #ffd54f}
 .jr{position:relative;width:42px;height:42px;border-radius:50%;margin:0 auto 2px;background:#fff;color:#16221b;font-size:.64rem;font-weight:700;display:flex;align-items:center;justify-content:center;border:3px solid var(--accent);box-shadow:0 3px 8px rgba(0,0,0,.18)}
 .jr.red{border-color:#d9534f;background:#fde3e1}.jr.amb{border-color:#e0a82e;background:#fff3cc}
 .cb{position:absolute;top:-7px;left:-7px;width:19px;height:19px;border-radius:50%;background:#16221b;color:#fff;font-size:.66rem;display:flex;align-items:center;justify-content:center}
@@ -75,14 +70,13 @@ label.pk{position:relative}
 .modal{background:var(--surface);border:1px solid var(--line);border-radius:14px;max-width:520px;width:100%;max-height:88vh;overflow:auto;padding:18px}
 .modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
 .fgs{display:flex;gap:6px;margin-top:8px}.fg{flex:1;text-align:center}.fg small{display:block;color:var(--muted);font-size:.7rem}.fg .chip{display:block;margin-top:2px}
-.share-box{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
-canvas.preview{max-width:100%;width:320px;border-radius:12px;border:1px solid var(--line)}
+.share-box{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
 
-/* تصميم الكابتن والتبديلات المحسّن */
+/* كروت الكابتن والتبديلات */
 .cap-hero{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:stretch}
 @media (max-width:720px){.cap-hero{grid-template-columns:1fr}}
 .cap-main{background:linear-gradient(135deg,var(--accent-soft),transparent);border:1px solid var(--line);border-radius:12px;padding:14px}
-.cap-badge{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--accent);color:var(--accent-ink)}
+.cap-badge{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--accent);color:var(--accent-ink)}
 .cap-name{font-size:1.35rem;font-weight:700;margin:8px 0 2px}
 .cap-pills{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
 .pill{font-size:.78rem;padding:4px 9px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
@@ -90,22 +84,20 @@ canvas.preview{max-width:100%;width:320px;border-radius:12px;border:1px solid va
 .runner{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .runner small{display:block;color:var(--muted);font-size:.76rem}
 .sw-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.sw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
+.sw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:780px){.sw-grid{grid-template-columns:1fr}}
 .sw-card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
-.sw-card.active-sim{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
 .sw-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.sw-pair{font-weight:700;font-size:1rem;line-height:1.4}
+.sw-pair{font-weight:700;font-size:.98rem;line-height:1.4}
 .sw-pair .out{color:var(--down)}.sw-pair .in{color:var(--up)}
 .delta-pill{font-size:.76rem;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
-.delta-pill.flag{background:rgba(192,57,43,.14);color:var(--down)}
-.meter{height:7px;background:var(--line);border-radius:999px;overflow:hidden;margin:4px 0 8px}
+.delta-pill.flag{background:rgba(239,123,110,.15);color:var(--down)}
+.meter{height:7px;background:var(--line);border-radius:999px;overflow:hidden;margin:2px 0 6px}
 .meter i{display:block;height:100%;background:var(--accent);border-radius:999px}
 .sw-meta{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted)}
 .sw-reasons{margin:0;padding:0 16px;font-size:.84rem;color:var(--ink)}
 .sw-reasons li{margin-bottom:3px}
-.sw-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
-.sim-banner{display:none;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:10px;background:var(--accent-soft);border:1px solid var(--accent);margin-bottom:12px;font-size:.88rem}
-.sim-banner.show{display:flex}
+.sw-actions{display:flex;gap:8px;margin-top:auto}
 </style>
 </head>
 <body>
@@ -129,7 +121,7 @@ canvas.preview{max-width:100%;width:320px;border-radius:12px;border:1px solid va
 
     <section id="my">
       <div class="row">
-        <label>رقم فريقك (Team ID)<input id="tid" inputmode="numeric" placeholder="مثال: 123456"></label>
+        <label>رقم فريقك (Team ID)<input id="tid" inputmode="numeric" placeholder="مثال: 7760944"></label>
         <button class="go" id="tgo">اعرض فريقي</button>
       </div>
       <div id="myOut"></div>
@@ -322,36 +314,30 @@ function init(b,fx){
   }
   document.getElementById('dpos').onchange=document.getElementById('dpr').onchange=dfRender; dfRender();
 
-  // فريقي + ترشيح الكابتن + التبديلات التفاعلية
-  var currentEntry=null, basePicks=[], baseBank=0, simSwap=null, simCapId=null, swFilter='all';
+  // فريقي + ترشيح الكابتن + التبديلات (بدون معاينة التبديل ولا كارت واتساب)
+  var currentEntry=null, basePicks=[], baseBank=0, simCapId=null, swFilter='all';
   function nextD(p){var l=by[p.team][gws[0]];if(!l||!l.length)return null;return {d:l.reduce(function(a,x){return a+x.d},0)/l.length,n:l.length,h:l.some(function(x){return x.h}),o:l.map(function(x){return x.o}).join(' و '),s:l.map(function(x){return x.o+(x.h?' ب':' خ')}).join('+')}}
   function cscore(p){var n=nextD(p);if(!n)return -99;var pt=Math.min(1,p.minutes/(90*Math.max(1,ev.id-1)));return +p.form*1.4+(+p.expected_goals_per_90+ +p.expected_assists_per_90)*10+(5-n.d)*1.2+(n.n-1)*2.5+(n.h?0.6:0)+(+p.points_per_game)*0.6+pt*2+(+p.ep_next||0)*0.8}
 
-  function pcard(p,pk,isSim){
+  function pcard(p,pk){
     var warn=!avail(p), red=p.status==='i'||p.status==='s'||p.status==='u';
     var n=nextD(p), chip=n?'<span class="chip d'+Math.round(n.d)+'">'+esc(n.s)+'</span>':'<span class="chip blank">—</span>';
     var isCap=(simCapId!=null?pk.element===simCapId:pk.is_captain);
     var cb=isCap?'<b class="cb">C</b>':pk.is_vice_captain?'<b class="cb v">V</b>':'';
     var avg=(fdrAvg[p.team]<99?fdrAvg[p.team].toFixed(1):'—');
-    return '<div class="pp'+(isSim?' sim':'')+'" data-id="'+p.id+'"><div class="jr'+(warn?(red?' red':' amb'):'')+'">'+esc(teams[p.team].short_name)+cb+'</div><div class="pn">'+esc(p.web_name)+'</div><div class="ps">'+chip+'<span class="chip blank">FDR '+avg+'</span></div></div>';
+    return '<div class="pp" data-id="'+p.id+'"><div class="jr'+(warn?(red?' red':' amb'):'')+'">'+esc(teams[p.team].short_name)+cb+'</div><div class="pn">'+esc(p.web_name)+'</div><div class="ps">'+chip+'<span class="chip blank">FDR '+avg+'</span></div></div>';
   }
 
   function renderTeam(){
     if(!currentEntry)return;
-    var picks=basePicks.map(function(x){return Object.assign({},x)});
+    var picks=basePicks.slice().sort(function(a,b){return a.position-b.position});
     var bank=baseBank;
-    if(simSwap){
-      picks=picks.map(function(x){
-        if(x.element===simSwap.outId){bank+=(byId[simSwap.outId].now_cost-byId[simSwap.inId].now_cost);return Object.assign({},x,{element:simSwap.inId})}
-        return x;
-      });
-    }
     var xi=picks.filter(function(x){return x.position<=11}), bench=picks.filter(function(x){return x.position>11});
     var avgFdr=(xi.reduce(function(a,x){return a+(fdrAvg[byId[x.element].team]||3)},0)/xi.length).toFixed(2);
     var rows=[1,2,3,4].map(function(t){
-      return '<div class="pr">'+xi.filter(function(x){return byId[x.element].element_type===t}).map(function(x){return pcard(byId[x.element],x,simSwap&&simSwap.inId===x.element)}).join('')+'</div>';
+      return '<div class="pr">'+xi.filter(function(x){return byId[x.element].element_type===t}).map(function(x){return pcard(byId[x.element],x)}).join('')+'</div>';
     }).join('');
-    var bn=bench.map(function(x){return pcard(byId[x.element],x,false)}).join('');
+    var bn=bench.map(function(x){return pcard(byId[x.element],x)}).join('');
 
     // ترشيح الكابتن
     var xiP=xi.map(function(x){return byId[x.element]});
@@ -406,14 +392,13 @@ function init(b,fx){
     if(swFilter==='flags')opts=opts.filter(function(o){return o.fl});
     opts.sort(function(a,b){return (b.fl-a.fl)||(b.g-a.g)});
     var usedR={}, sw=[];
-    opts.forEach(function(o){if(sw.length<4&&!usedR[o.R.id]){usedR[o.R.id]=1;sw.push(o)}});
+    opts.forEach(function(o){if(sw.length<3&&!usedR[o.R.id]){usedR[o.R.id]=1;sw.push(o)}});
 
     var swHtml=sw.length?
       '<div class="sw-grid">'+sw.map(function(o){
-        var active=simSwap&&simSwap.outId===o.O.id&&simSwap.inId===o.R.id;
         var diff=(o.R.now_cost-o.O.now_cost)/10;
         var pct=Math.min(100,Math.max(18,Math.round(50+o.g*18)));
-        return '<div class="sw-card'+(active?' active-sim':'')+'">'+
+        return '<div class="sw-card">'+
           '<div class="sw-top"><div class="sw-pair"><span class="out">'+esc(o.O.web_name)+'</span> ← <span class="in">'+esc(o.R.web_name)+'</span></div><span class="delta-pill'+(o.fl?' flag':'')+'">'+(o.fl?'إصابة/شك':'+'+o.g.toFixed(1)+' تقييم')+'</span></div>'+
           '<div class="sw-meta"><span>£'+(o.O.now_cost/10)+' → £'+(o.R.now_cost/10)+' ('+(diff<=0?'يوفر £'+Math.abs(diff).toFixed(1):'يزود £'+diff.toFixed(1))+')</span><span>FDR '+fdrAvg[o.R.team].toFixed(1)+'</span></div>'+
           '<div class="meter"><i style="width:'+pct+'%"></i></div>'+
@@ -423,7 +408,6 @@ function init(b,fx){
             '<li>تقييم المركز: '+score(o.R).toFixed(1)+' مقابل '+score(o.O).toFixed(1)+'</li>'+
           '</ul>'+
           '<div class="sw-actions">'+
-            '<button class="btn sm '+(active?'active':'sec')+'" data-sim-out="'+o.O.id+'" data-sim-in="'+o.R.id+'">'+(active?'مُجرّب على الملعب':'جرّب التبديل')+'</button>'+
             '<button class="btn sec sm" data-pinfo="'+o.R.id+'">تفاصيل</button>'+
           '</div>'+
         '</div>';
@@ -431,10 +415,6 @@ function init(b,fx){
       :'<p class="sub">مفيش تبديلات ملحة بالفلتر الحالي.</p>';
 
     document.getElementById('myOut').innerHTML=
-      '<div class="sim-banner'+(simSwap||simCapId!=null?' show':'')+'">'+
-        '<span>معاينة نشطة: '+(simSwap?'تبديل '+esc(byId[simSwap.outId].web_name)+' ← '+esc(byId[simSwap.inId].web_name):'')+(simCapId!=null?' · كابتن: '+esc(byId[simCapId].web_name):'')+'</span>'+
-        '<button class="btn sec sm" id="resetSim">تراجع عن المعاينة</button>'+
-      '</div>'+
       '<div class="card">'+
         '<h2 style="margin-top:0">'+esc(currentEntry.name)+'</h2>'+
         '<div class="stats"><div>الترتيب<b>'+(currentEntry.summary_overall_rank||0).toLocaleString('ar-EG')+'</b></div><div>النقاط<b>'+currentEntry.summary_overall_points+'</b></div><div>الرصيد<b>£'+(bank/10).toFixed(1)+'</b></div><div>متوسط FDR<b>'+avgFdr+'</b></div></div>'+
@@ -444,38 +424,15 @@ function init(b,fx){
       '<div class="card">'+
         '<div class="sw-toolbar"><h2 style="margin:0">تبديلات مقترحة</h2><div style="display:flex;gap:6px"><button class="btn sec sm '+(swFilter==='all'?'active':'')+'" id="fltAll">الكل</button><button class="btn sec sm '+(swFilter==='flags'?'active':'')+'" id="fltFlags">إصابات وشكوك</button></div></div>'+
         swHtml+
-      '</div>'+
-      '<div class="card"><h2 style="margin-top:0">كارت مشاركة للواتساب</h2><div class="share-box"><button class="go" id="genCard">توليد الكارت</button><a class="btn sec" id="dlCard" download="fpl-card.png" style="text-decoration:none;display:none">تحميل PNG</a><button class="btn sec" id="shareWa" style="display:none">مشاركة واتساب</button></div><div style="margin-top:12px"><canvas id="waCanvas" class="preview" width="1080" height="1080" hidden></canvas></div></div>';
+      '</div>';
 
     document.querySelectorAll('#myOut .pp[data-id]').forEach(function(el){el.onclick=function(){openPlayer(+el.dataset.id)}});
     document.querySelectorAll('#myOut [data-pinfo]').forEach(function(el){el.onclick=function(){openPlayer(+el.dataset.pinfo)}});
     document.querySelectorAll('#myOut [data-cap]').forEach(function(el){el.onclick=function(){simCapId=+el.dataset.cap;renderTeam()}});
     var ac=document.getElementById('applyCapBtn'); if(ac&&bestCap)ac.onclick=function(){simCapId=bestCap.id;renderTeam()};
     var ob=document.getElementById('openBestCap'); if(ob&&bestCap)ob.onclick=function(){openPlayer(bestCap.id)};
-    var rs=document.getElementById('resetSim'); if(rs)rs.onclick=function(){simSwap=null;simCapId=null;renderTeam()};
-    document.querySelectorAll('#myOut [data-sim-out]').forEach(function(el){
-      el.onclick=function(){simSwap={outId:+el.dataset.simOut,inId:+el.dataset.simIn};renderTeam()};
-    });
     document.getElementById('fltAll').onclick=function(){swFilter='all';renderTeam()};
     document.getElementById('fltFlags').onclick=function(){swFilter='flags';renderTeam()};
-
-    document.getElementById('genCard').onclick=function(){
-      var cv=document.getElementById('waCanvas'), ctx=cv.getContext('2d');
-      cv.hidden=false;
-      ctx.fillStyle='#111815'; ctx.fillRect(0,0,cv.width,cv.height);
-      ctx.fillStyle='#4cc27c'; ctx.font='bold 54px sans-serif'; ctx.textAlign='right';
-      ctx.fillText(currentEntry.name,1020,120);
-      ctx.fillStyle='#e8efea'; ctx.font='36px sans-serif';
-      ctx.fillText('الجولة '+ev.id+' · نقاط: '+currentEntry.summary_overall_points,1020,190);
-      if(bestCap)ctx.fillText('كابتن مرشح: '+bestCap.web_name+' ('+teams[bestCap.team].short_name+')',1020,260);
-      if(simSwap)ctx.fillText('تبديل مقترح: '+byId[simSwap.outId].web_name+' ← '+byId[simSwap.inId].web_name,1020,330);
-      var dl=document.getElementById('dlCard'); dl.href=cv.toDataURL('image/png'); dl.style.display='inline-block';
-      document.getElementById('shareWa').style.display='inline-block';
-    };
-    document.getElementById('shareWa').onclick=function(){
-      var txt='تشكيلتي في FPL (ج'+ev.id+') - '+currentEntry.name+(bestCap?' | كابتن مرشح: '+bestCap.web_name:'');
-      window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
-    };
   }
 
   function loadTeam(id){
@@ -483,7 +440,7 @@ function init(b,fx){
     var cur=b.events.find(function(e){return e.is_current}); var gw=cur?cur.id:Math.max(1,ev.id-1);
     Promise.all([get('/api/entry/'+id),get('/api/picks/'+id+'/'+gw)]).then(function(r){
       currentEntry=r[0]; basePicks=r[1].picks.slice(); baseBank=r[1].entry_history.bank||0;
-      simSwap=null; simCapId=null;
+      simCapId=null;
       renderTeam();
       try{localStorage.setItem('fplTeamId',id)}catch(e){}
     }).catch(function(e){out.innerHTML='<div class="err">تعذر تحميل الفريق ('+esc(e.message)+').</div>'});
