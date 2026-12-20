@@ -263,4 +263,133 @@ function init(b,fx){
   var live={};
   function pcard(p,pk){
     var warn=!avail(p),red=p.status==='i'||p.status==='s'||p.status==='u'||(p.chance_of_playing_next_round!=null&&p.chance_of_playing_next_round<=25);
-    var n=nextD(p),chip=n?'<span class="chip d'+Math.round(n.
+    var n=nextD(p),chip=n?'<span class="chip d'+Math.round(n.d)+'">'+esc(n.s)+'</span>':'<span class="chip blank">—</span>';
+    var cb=pk.is_captain?'<b class="cb">C</b>':pk.is_vice_captain?'<b class="cb v">V</b>':'';
+    return '<div class="pp"><div class="jr'+(warn?(red?' red':' amb'):'')+'">'+esc(teams[p.team].short_name)+cb+'</div><div class="pn">'+esc(p.web_name)+'</div><div class="ps">'+(live[p.id]!=null?'<span class="chip lv">'+(live[p.id]*pk.multiplier)+' نقطة</span>':chip)+'</div></div>';
+  }
+  function showTeam(en,pk,gw){
+    var picks=pk.picks.slice().sort(function(a,b){return a.position-b.position});
+    var xi=picks.filter(function(x){return x.position<=11}),bench=picks.filter(function(x){return x.position>11});
+    var eh=pk.entry_history,xiP=xi.map(function(x){return byId[x.element]});
+    var liveTot=null;if(Object.keys(live).length){liveTot=xi.reduce(function(a,x){return a+(live[x.element]||0)*x.multiplier},0)-eh.event_transfers_cost}
+    var rows=[1,2,3,4].map(function(t){return '<div class="pr">'+xi.filter(function(x){return byId[x.element].element_type===t}).map(function(x){return pcard(byId[x.element],x)}).join('')+'</div>'}).join('');
+    var fm=[2,3,4].map(function(t){return xiP.filter(function(p){return p.element_type===t}).length}).join('-');
+    var bn=bench.map(function(x){return pcard(byId[x.element],x)}).join('');
+
+    var capPick=picks.filter(function(x){return x.is_captain})[0],cur=byId[capPick.element];
+    var cands=xiP.filter(avail).sort(function(a,b){return cscore(b)-cscore(a)}),capHtml;
+    if(!cands.length||cscore(cands[0])<-50){capHtml='<p>مفيش لاعب متاح عنده مباراة في الجولة الجاية.</p>'}
+    else{
+      var b1=cands[0],n=nextD(b1),r=[],af=xiP.reduce(function(a,p){return a+ +p.form},0)/xiP.length;
+      r.push('الفورمة: '+b1.form+' (متوسط تشكيلتك '+af.toFixed(1)+')');
+      r.push('الجولة الجاية: '+esc(n.o)+(n.h?' بالبيت':' خارج الأرض')+'، صعوبة '+n.d.toFixed(1)+' من ٥'+(n.n>1?'، ودبل جيم ويك ('+n.n+' مباريات) يعني فرص نقاط أكتر':''));
+      r.push('التهديد: xG+xA = '+(+b1.expected_goals_per_90+ +b1.expected_assists_per_90).toFixed(2)+' لكل ٩٠ دقيقة');
+      r.push('متوسط نقاطه '+b1.points_per_game+' في المباراة، ونقاط FPL المتوقعة له '+b1.ep_next);
+      var nc=nextD(cur),why=b1.id===cur.id?'ده نفس اختيارك الحالي، وقرارك سليم.':'اختيارك الحالي '+esc(cur.web_name)+' (فورمة '+cur.form+'، '+(nc?'مباراته '+esc(nc.o)+' صعوبة '+nc.d.toFixed(1):'مفيش مباراة له')+') ترتيبه أقل.';
+      capHtml='<div class="best">'+esc(b1.web_name)+' <span class="fm">'+esc(teams[b1.team].name)+'</span></div><p><b>ليه هو؟</b></p><ul>'+r.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><p>'+why+'</p>'
+        +(cands[1]?'<p>نائب الكابتن المقترح: <b>'+esc(cands[1].web_name)+'</b></p>':'')
+        +'<small class="fm">الترشيح من الأرقام بس، ومش بيعرف التشكيلة المتوقعة أو مين بيضرب الجزاءات.</small>';
+    }
+
+    var inSq={},cnt={};picks.forEach(function(x){var p=byId[x.element];inSq[p.id]=1;cnt[p.team]=(cnt[p.team]||0)+1});
+    var pool=pl.filter(function(p){return !inSq[p.id]&&avail(p)&&p.minutes>=Math.max(1,ev.id-1)*60});
+    var opts=[];
+    picks.forEach(function(x){
+      var O=byId[x.element],fl=!avail(O),best=null,cd=[];
+      if(x.position>11&&!fl)return;
+      pool.forEach(function(R){
+        if(R.element_type!==O.element_type||R.now_cost>O.now_cost+eh.bank)return;
+        if(R.team!==O.team&&cnt[R.team]>=3)return;
+        cd.push({O:O,R:R,g:score(R)-score(O),fl:fl});
+      });
+      cd.sort(function(a,b){return b.g-a.g});best=cd[0];if(best)best.alts=cd.slice(1,3).map(function(c){return c.R});
+      if(best&&(best.fl||best.g>=0.8))opts.push(best);
+    });
+    opts.sort(function(a,b){return (b.fl-a.fl)||(b.g-a.g)});
+    var usedR={},sw=[];
+    opts.forEach(function(o){if(sw.length<3&&!usedR[o.R.id]){usedR[o.R.id]=1;sw.push(o)}});
+    function av(t){return fdrAvg[t]<99?fdrAvg[t].toFixed(1):'—'}
+    function fxChips(p){var h='';gws.forEach(function(g){var l=by[p.team][g];
+      h+='<div class="fg"><small>ج'+g+'</small>'+(l.length?l.map(function(x){return '<span class="chip d'+x.d+'">'+esc(x.o)+' '+(x.h?'ب':'خ')+'</span>'}).join(''):'<span class="chip blank">—</span>')+'</div>'});
+      return '<div class="fgs">'+h+'</div>'}
+    function swCard(o,i){
+      var O=o.O,R=o.R,rr=rate(R),ro=rate(O);
+      var ms=MET.filter(function(m){return rr.parts[m.k]!=null&&ro.parts[m.k]!=null}).map(function(m){return {m:m,d:(rr.parts[m.k]-ro.parts[m.k])*m.w}});
+      var top=ms.slice().sort(function(x,y){return y.d-x.d}).filter(function(x){return x.d>0}).slice(0,3);
+      var why=(o.fl?'<li class="down">'+esc(O.web_name)+': '+esc(O.news||'مش متاح')+'</li>':'')+top.map(function(x){return '<li>'+x.m.n+': <b>'+x.m.s(R)+'</b> مقابل '+x.m.s(O)+'</li>'}).join('');
+      function cell(v,sc,win){return '<td class="'+(win?'w':'')+'"><div class="mv">'+v+'</div><div class="mb"><i style="width:'+Math.round(sc*10)+'%"></i></div></td>'}
+      var rows=ms.map(function(x){var m=x.m,a=ro.parts[m.k],c=rr.parts[m.k];return '<tr><td>'+m.n+'</td>'+cell(m.s(O),a,a>c)+cell(m.s(R),c,c>a)+'</tr>'}).join('');
+      var tbl='<div class="scroll"><table class="ct"><tr><th></th><th>'+esc(O.web_name)+'</th><th>'+esc(R.web_name)+'</th></tr>'+rows
+        +'<tr class="tot"><td>التقييم من ١٠</td><td class="'+(ro.tot>rr.tot?'w':'')+'">'+ro.tot.toFixed(1)+'</td><td class="'+(rr.tot>ro.tot?'w':'')+'">'+rr.tot.toFixed(1)+'</td></tr></table></div>';
+      var alts=(o.alts||[]).map(function(a){return esc(a.web_name)+' ('+esc(teams[a.team].short_name)+'، £'+a.now_cost/10+'، تقييم '+rate(a).tot.toFixed(1)+')'}).join(' • ');
+      return '<div class="sw"><h3>بيع '+esc(O.web_name)+' واشتري '+esc(R.web_name)+'</h3>'
+        +'<div class="fm">£'+O.now_cost/10+' ← £'+R.now_cost/10+' · تقييم '+ro.tot.toFixed(1)+' ← '+rr.tot.toFixed(1)+'</div>'
+        +'<p style="margin:8px 0 2px"><b>ليه؟</b></p><ul class="ins">'+why+'</ul>'
+        +'<div class="fxrow"><b>'+esc(O.web_name)+'</b> <span class="fm">'+esc(teams[O.team].short_name)+' · متوسط الصعوبة '+av(O.team)+'</span>'+fxChips(O)+'</div>'
+        +'<div class="fxrow"><b>'+esc(R.web_name)+'</b> <span class="fm">'+esc(teams[R.team].short_name)+' · متوسط الصعوبة '+av(R.team)+'</span>'+fxChips(R)+'</div>'
+        +'<details'+(i===0?' open':'')+'><summary>مقارنة المقاييس</summary>'+tbl+'</details>'
+        +(alts?'<div class="alts">بدائل تانية في نفس المركز: '+alts+'</div>':'')+'</div>';
+    }
+    var swHtml=sw.length?sw.map(swCard).join('')+'<small class="fm">كل اقتراح محسوب لوحده على رصيدك £'+eh.bank/10+'. سعر البيع الفعلي ممكن يختلف شوية. ب = بالبيت، خ = خارج الأرض، والألوان من الأسهل (أخضر) للأصعب (أحمر).</small>'
+      :'<p>تشكيلتك سليمة ومفيش تبديل واضح يستاهل في حدود رصيدك.</p>';
+    swHtml+='<details><summary>إزاي بنحسب التقييم؟</summary><p class="fm">كل لاعب بنقارنه بباقي لاعبين مركزه وبناخد ترتيبه من ١٠ في كل مقياس، وبعدين متوسط بوزن لكل مقياس:</p><ul>'+MET.map(function(m){return '<li>'+m.n+' — وزن '+m.w+(m.d?' (للحراس والمدافعين بس)':'')+'</li>'}).join('')+'</ul><p class="fm">ده تقييم بالأرقام بس. مش بيعرف أخبار المدرب أو التشكيلة المتوقعة، فراجعها قبل الديدلاين.</p></details>';
+
+    document.getElementById('myOut').innerHTML=
+     '<div class="card"><h2 style="margin-top:0">'+esc(en.name)+'</h2><p class="sub">المدير: '+esc(en.player_first_name+' '+en.player_last_name)+' — التشكيلة زي ما كانت في الجولة '+gw+'. الجولة الجاية: ج'+gws[0]+'</p>'
+     +'<div class="stats"><div>الترتيب العام<b>'+(en.summary_overall_rank||0).toLocaleString('ar-EG')+'</b></div><div>النقاط<b>'+en.summary_overall_points+'</b></div>'+(liveTot!=null?'<div>نقاط الجولة لايف<b>'+liveTot+'</b></div>':'')+'<div>الرصيد<b>£'+(eh.bank/10)+'</b></div><div>قيمة الفريق<b>£'+(eh.value/10)+'</b></div></div>'
+     +'<div class="fm">التشكيلة '+fm+' — اللون على المباراة: أخضر = سهلة، أحمر = صعبة. إطار أحمر/أصفر = إصابة أو شك.</div>'
+     +'<div class="pitch">'+rows+'</div>'
+     +'<div class="benchbox"><div class="fm" style="padding:0 10px 6px">الدكة</div><div class="pr">'+bn+'</div></div></div>'
+     +'<div class="card rec"><h2>أحسن كابتن للجولة الجاية</h2>'+capHtml+'</div>'
+     +'<div class="card rec"><h2>تبديلات مقترحة</h2>'+swHtml+'</div>';
+  }
+  function loadTeam(id){
+    var out=document.getElementById('myOut');out.innerHTML='<p class="sub">بيحمّل فريقك...</p>';
+    var cur=b.events.find(function(e){return e.is_current});var gw=cur?cur.id:Math.max(1,ev.id-1);
+    Promise.all([get('/api/entry/'+id),get('/api/picks/'+id+'/'+gw),get('/api/live/'+gw).catch(function(){return null})]).then(function(r){
+      live={};if(r[2]&&cur&&!cur.finished)r[2].elements.forEach(function(e){live[e.id]=e.stats.total_points});showTeam(r[0],r[1],gw);try{localStorage.setItem('fplTeamId',id)}catch(e){}
+    }).catch(function(e){
+      out.innerHTML='<div class="err">'+(/404/.test(e.message)?'الرقم ده مش موجود. اتأكد منه من رابط صفحة Points.':'حصلت مشكلة في تحميل الفريق ('+esc(e.message)+'). جرب تاني بعد شوية.')+'</div>';
+    });
+  }
+  var tid=document.getElementById('tid');
+  document.getElementById('tgo').onclick=function(){var v=tid.value.trim();if(/^\d{1,9}$/.test(v))loadTeam(v);else document.getElementById('myOut').innerHTML='<div class="err">اكتب رقم الفريق (أرقام بس).</div>'};
+  tid.onkeydown=function(e){if(e.key==='Enter')document.getElementById('tgo').click()};
+  try{var saved=localStorage.getItem('fplTeamId');if(saved){tid.value=saved;loadTeam(saved)}}catch(e){}
+
+  var lid=document.getElementById('lid');
+  function loadLeague(id){
+    var out=document.getElementById('lgOut');out.innerHTML='<p class="sub">بيحمّل الدوري...</p>';
+    var cur=b.events.find(function(e){return e.is_current});var gw=cur?cur.id:Math.max(1,ev.id-1);
+    get('/api/league/'+id).then(function(d){
+      var rs=d.standings.results.slice(0,10);
+      return Promise.all(rs.map(function(r){return get('/api/picks/'+r.entry+'/'+gw).catch(function(){return null})})).then(function(pks){
+        var tally={};
+        var h='<div class="card"><h2 style="margin-top:0">'+esc(d.league.name)+'</h2><div class="scroll"><table style="min-width:420px"><tr><th>#</th><th>الفريق</th><th>الكابتن</th><th>الجولة</th><th>الإجمالي</th></tr>';
+        rs.forEach(function(r,i){var c='—',pk=pks[i];
+          if(pk){var cp=pk.picks.filter(function(x){return x.is_captain})[0];if(cp){c=byId[cp.element].web_name;tally[c]=(tally[c]||0)+1}}
+          var mv=r.last_rank&&r.last_rank!==r.rank?(r.rank<r.last_rank?'<span class="up">▲</span>':'<span class="down">▼</span>'):'';
+          h+='<tr><td>'+r.rank+' '+mv+'</td><td class="team">'+esc(r.entry_name)+'<br><small style="color:var(--muted)">'+esc(r.player_name)+'</small></td><td>'+esc(c)+'</td><td class="avg">'+r.event_total+'</td><td class="avg">'+r.total+'</td></tr>'});
+        h+='</table></div>';
+        var tk=Object.keys(tally).sort(function(a,b){return tally[b]-tally[a]});
+        if(tk.length)h+='<p class="sub" style="margin-top:12px">كباتن أول ١٠: '+tk.map(function(k){return esc(k)+' ('+tally[k]+')'}).join('، ')+'</p>';
+        out.innerHTML=h+'</div>';try{localStorage.setItem('fplLeagueId',id)}catch(e){}
+      })}).catch(function(e){out.innerHTML='<div class="err">'+(/404/.test(e.message)?'الدوري ده مش موجود. اتأكد من الرقم.':'مشكلة في تحميل الدوري ('+esc(e.message)+').')+'</div>'});
+  }
+  document.getElementById('lgo').onclick=function(){var v=lid.value.trim(),m=v.match(/leagues\/(\d{1,9})/);if(m)v=m[1];
+    if(/^\d{1,9}$/.test(v)){lid.value=v;loadLeague(v)}else document.getElementById('lgOut').innerHTML='<div class="err">اكتب رقم الدوري أو الصق رابطه.</div>'};
+  try{var sl=localStorage.getItem('fplLeagueId');if(sl)lid.value=sl}catch(e){}
+
+  function dfRender(){
+    var pos=+document.getElementById('dpos').value,mx=+document.getElementById('dpr').value*10;
+    var r=pl.filter(function(p){return avail(p)&&+p.selected_by_percent<10&&(!pos||p.element_type===pos)&&p.now_cost<=mx&&p.minutes>=Math.max(1,ev.id-1)*60}).sort(function(a,b){return score(b)-score(a)}).slice(0,10);
+    document.getElementById('dfOut').innerHTML=r.map(function(p){
+      return '<div class="pl"><div class="n">'+esc(p.web_name)+'<small>'+esc(teams[p.team].name)+' · '+POS[p.element_type]+' · £'+p.now_cost/10+' · ملكية '+p.selected_by_percent+'%</small></div><div class="chips"><span class="chip d'+Math.round(fdrAvg[p.team])+'">صعوبة '+fdrAvg[p.team].toFixed(1)+'</span><span class="chip" style="background:var(--line)">فورمة '+p.form+'</span></div></div>'}).join('')||'<p>مفيش نتائج بالفلاتر دي.</p>';
+  }
+  document.getElementById('dpos').onchange=document.getElementById('dpr').onchange=dfRender;dfRender();
+  var tabs=document.querySelectorAll('.tabs button');
+  tabs.forEach(function(t){t.onclick=function(){tabs.forEach(function(x){x.setAttribute('aria-selected',x===t);document.getElementById(x.dataset.t).hidden=x!==t})}});
+}
+</script>
+</body>
+</html>
