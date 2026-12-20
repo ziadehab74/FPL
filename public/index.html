@@ -1,290 +1,333 @@
-<!DOCTYPE html> 
- <html lang="ar" dir="rtl"> 
- <head> 
- <meta charset="utf-8"> 
- <title>مساعد الفانتازي (FPL)</title> 
- <meta name="viewport" content="width=device-width, initial-scale=1"> 
- <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap">
- <style> 
- :root{--bg:#f1f4f2;--surface:#fff;--ink:#16221b;--muted:#5d6b63;--line:#d6ded9;--accent:#1c7c43;--accent-ink:#fff; 
- --d1:#2e9e5b;--d2:#9bd3a8;--d3:#e9e3b4;--d4:#f0a97a;--d5:#d9534f;--dk:#16221b;--d5k:#fff;--d1k:#fff;--up:#1c7c43;--down:#c0392b;color-scheme:light} 
- @media (prefers-color-scheme:dark){:root{--bg:#111815;--surface:#1a2420;--ink:#e8efea;--muted:#9aa9a0;--line:#2c3a34;--accent:#4cc27c;--accent-ink:#0d1a12; 
- --d2:#2f6b44;--d3:#6b6637;--d4:#8c5530;--dk:#e8efea;--up:#4cc27c;--down:#ef7b6e;color-scheme:dark}} 
- *{box-sizing:border-box} 
- body{margin:0;background:var(--bg);color:var(--ink);font-family:'Readex Pro',Tahoma,Arial,sans-serif;line-height:1.7} 
- .wrap{max-width:900px;margin:0 auto;padding:20px 16px 48px} 
- h1{font-size:1.5rem;margin:8px 0 4px}h2{font-size:1.05rem;margin:22px 0 6px} 
- .sub{color:var(--muted);margin:0 0 16px;font-size:.95rem} 
- .tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:18px;overflow-x:auto} 
- .tabs button{font:inherit;background:none;border:0;padding:10px 14px;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap} 
- .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:700} 
- button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px} 
- .scroll{overflow-x:auto} 
- table{border-collapse:separate;border-spacing:3px;width:100%;min-width:600px} 
- th{font-weight:500;color:var(--muted);font-size:.82rem;padding:4px} 
- td.team{font-weight:700;white-space:nowrap;padding:0 8px} 
- td.fx{text-align:center;border-radius:4px;padding:6px 2px;font-size:.8rem;min-width:70px} 
- td.blank{background:var(--line);color:var(--muted)} 
- .d1{background:var(--d1);color:var(--d1k)}.d2{background:var(--d2);color:var(--dk)}.d3{background:var(--d3);color:var(--dk)} 
- .d4{background:var(--d4);color:var(--dk)}.d5{background:var(--d5);color:var(--d5k)} 
- td.avg{text-align:center;font-weight:700} 
- .row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px} 
- .row label{flex:1 1 200px;display:flex;flex-direction:column;font-size:.85rem;color:var(--muted);gap:4px} 
- input{font:inherit;padding:9px 10px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink)} 
- .card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px} 
- .cmp{display:grid;grid-template-columns:1fr auto 1fr;gap:8px 12px;align-items:center} 
- .cmp .v{font-weight:700}.cmp .l{color:var(--muted);font-size:.85rem;text-align:center} 
- .cmp .v.win{color:var(--accent)}.cmp .v:nth-child(3n){text-align:left}.cmp .head{font-size:1.05rem;font-weight:700} 
- .verdict{margin-top:16px;padding:12px 14px;border-radius:6px;background:var(--accent);color:var(--accent-ink);font-weight:500} 
- .warn{color:var(--down);font-size:.88rem;margin:10px 0 0} 
- .pl{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)} 
- .pl:last-child{border-bottom:0}.pl .n{flex:1}.pl .n small{display:block;color:var(--muted)} 
- .bar{width:110px;height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%} 
- .tag{font-weight:700;min-width:70px;text-align:left}.up{color:var(--up)}.down{color:var(--down)} 
- .err{background:var(--surface);border:1px solid var(--down);padding:14px;border-radius:8px} 
- .go{font:inherit;padding:9px 16px;border-radius:6px;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer;font-weight:700} 
- .chips{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end} 
- .chip{font-size:.75rem;padding:2px 6px;border-radius:4px;white-space:nowrap} 
- .chip.blank{background:var(--line);color:var(--muted)} 
- .flag{color:var(--down);font-size:.82rem} 
- .stats{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:14px}.stats div{font-size:.8rem;color:var(--muted)}.stats b{display:block;font-size:1.05rem;color:var(--ink)} 
- .ins{margin:0 0 14px;padding:0 18px}.ins li{margin-bottom:4px} 
- .pitch{background:repeating-linear-gradient(180deg,#2f8f55 0,#2f8f55 54px,#2a834e 54px,#2a834e 108px);border:2px solid rgba(255,255,255,.7);border-radius:10px;padding:14px 2px;display:flex;flex-direction:column;gap:14px;position:relative;margin-top:10px} 
- .pitch:before{content:'';position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px 0 0 -35px;border:2px solid rgba(255,255,255,.35);border-radius:50%} 
- .pr{display:flex;justify-content:space-around;position:relative;z-index:1} 
- .pp{width:62px;text-align:center} 
- .jr{position:relative;width:38px;height:38px;border-radius:50%;margin:0 auto 2px;background:#fff;color:#16221b;font-size:.62rem;font-weight:700;display:flex;align-items:center;justify-content:center;border:3px solid var(--accent)} 
- .jr.red{border-color:#d9534f;background:#fde3e1}.jr.amb{border-color:#e0a82e;background:#fff3cc} 
- .cb{position:absolute;top:-7px;left:-7px;width:17px;height:17px;border-radius:50%;background:#16221b;color:#fff;font-size:.65rem;display:flex;align-items:center;justify-content:center} 
- .cb.v{background:#6b7a72} 
- .pn{background:#fff;color:#16221b;font-size:.68rem;font-weight:700;border-radius:3px;padding:0 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} 
- .ps{margin-top:2px}.ps .chip{display:block;font-size:.64rem;border-radius:3px;padding:1px 2px;white-space:normal} 
- .benchbox{margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 2px} 
- .benchbox .pn{border:1px solid var(--line);background:var(--bg);color:var(--ink)} 
- .rec{margin-top:14px}.rec h2{margin-top:0}.rec ul{padding:0 18px;margin:6px 0}.rec li{margin-bottom:10px} 
- .rec small{color:var(--muted);display:block}.best{font-size:1.15rem;font-weight:700} 
- .fm{color:var(--muted);font-size:.85rem} 
- </style> 
- </head> 
- <body> 
- <div class="wrap"> 
- <h1>مساعد الفانتازي (FPL)</h1> 
- <p class="sub" id="sub">بيحمّل البيانات...</p> 
- <div id="app" hidden> 
- <div class="tabs" role="tablist"> 
- <button role="tab" aria-selected="true" data-t="my">فريقي</button> 
- <button role="tab" aria-selected="false" data-t="fdr">صعوبة المباريات</button> 
- <button role="tab" aria-selected="false" data-t="cmp">مقارنة لاعبين</button> 
- <button role="tab" aria-selected="false" data-t="px">تغير الأسعار</button> 
- </div> 
- <section id="fdr" hidden><div class="scroll"><table id="fdrT"></table></div></section> 
- <section id="cmp" hidden> 
- <div class="row"> 
- <label>اللاعب الأول<input id="p1" list="plist" autocomplete="off"></label> 
- <label>اللاعب التاني<input id="p2" list="plist" autocomplete="off"></label> 
- </div> 
- <datalist id="plist"></datalist> 
- <div class="card"><div class="cmp" id="cmpOut"></div><div class="verdict" id="verdict"></div><div class="warn" id="warn"></div></div> 
- </section> 
- <section id="px" hidden> 
- <p class="sub">تقدير مبني على صافي التحويلات في الجولة الحالية. مش حساب رسمي من FPL، لكنه مؤشر كويس.</p> 
- <h2>مرشحين للغلا</h2><div class="card" id="rise"></div> 
- <h2>مرشحين للرخص</h2><div class="card" id="fall"></div> 
- </section> 
- <section id="my"> 
- <div class="row"> 
- <label>رقم فريقك (Team ID)<input id="tid" inputmode="numeric" placeholder="مثال: 123456"></label> 
- <label style="flex:0 0 auto;justify-content:flex-end"><button class="go" id="tgo">اعرض فريقي</button></label> 
- </div> 
- <p class="sub">الرقم موجود في رابط صفحة Points على موقع FPL: fantasy.premierleague.com/entry/<b>رقمك</b>/event/...</p> 
- <div id="myOut"></div> 
- </section> 
- </div> 
- <div class="err" id="err" hidden></div> 
- </div> 
- <script> 
- var HORIZON = 5, POS = {1:'حارس',2:'مدافع',3:'وسط',4:'مهاجم'}; 
- function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML} 
- function get(u){return fetch(u).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مساعد الفانتازي (FPL)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f1f4f2;--surface:#fff;--ink:#16221b;--muted:#5d6b63;--line:#d6ded9;--accent:#1c7c43;--accent-ink:#fff;
+--d1:#2e9e5b;--d2:#9bd3a8;--d3:#e9e3b4;--d4:#f0a97a;--d5:#d9534f;--dk:#16221b;--d5k:#fff;--d1k:#fff;--up:#1c7c43;--down:#c0392b;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#111815;--surface:#1a2420;--ink:#e8efea;--muted:#9aa9a0;--line:#2c3a34;--accent:#4cc27c;--accent-ink:#0d1a12;
+--d2:#2f6b44;--d3:#6b6637;--d4:#8c5530;--dk:#e8efea;--up:#4cc27c;--down:#ef7b6e;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Readex Pro',Tahoma,Arial,sans-serif;line-height:1.7}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.5rem;margin:8px 0 4px}h2{font-size:1.05rem;margin:22px 0 6px}
+.sub{color:var(--muted);margin:0 0 16px;font-size:.95rem}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:18px;overflow-x:auto}
+.tabs button{font:inherit;background:none;border:0;padding:10px 14px;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:700}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.scroll{overflow-x:auto}
+table{border-collapse:separate;border-spacing:3px;width:100%;min-width:600px}
+th{font-weight:500;color:var(--muted);font-size:.82rem;padding:4px}
+td.team{font-weight:700;white-space:nowrap;padding:0 8px}
+td.fx{text-align:center;border-radius:4px;padding:6px 2px;font-size:.8rem;min-width:70px}
+td.blank{background:var(--line);color:var(--muted)}
+.d1{background:var(--d1);color:var(--d1k)}.d2{background:var(--d2);color:var(--dk)}.d3{background:var(--d3);color:var(--dk)}
+.d4{background:var(--d4);color:var(--dk)}.d5{background:var(--d5);color:var(--d5k)}
+td.avg{text-align:center;font-weight:700}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.row label{flex:1 1 200px;display:flex;flex-direction:column;font-size:.85rem;color:var(--muted);gap:4px}
+input{font:inherit;padding:9px 10px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px}
+.cmp{display:grid;grid-template-columns:1fr auto 1fr;gap:8px 12px;align-items:center}
+.cmp .v{font-weight:700}.cmp .l{color:var(--muted);font-size:.85rem;text-align:center}
+.cmp .v.win{color:var(--accent)}.cmp .v:nth-child(3n){text-align:left}.cmp .head{font-size:1.05rem;font-weight:700}
+.verdict{margin-top:16px;padding:12px 14px;border-radius:6px;background:var(--accent);color:var(--accent-ink);font-weight:500}
+.warn{color:var(--down);font-size:.88rem;margin:10px 0 0}
+.pl{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.pl:last-child{border-bottom:0}.pl .n{flex:1}.pl .n small{display:block;color:var(--muted)}
+.bar{width:110px;height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%}
+.tag{font-weight:700;min-width:70px;text-align:left}.up{color:var(--up)}.down{color:var(--down)}
+.err{background:var(--surface);border:1px solid var(--down);padding:14px;border-radius:8px}
+.go{font:inherit;padding:9px 16px;border-radius:6px;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer;font-weight:700}
+.chips{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.chip{font-size:.75rem;padding:2px 6px;border-radius:4px;white-space:nowrap}
+.chip.blank{background:var(--line);color:var(--muted)}
+.flag{color:var(--down);font-size:.82rem}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:14px}.stats div{font-size:.8rem;color:var(--muted)}.stats b{display:block;font-size:1.05rem;color:var(--ink)}
+.ins{margin:0 0 14px;padding:0 18px}.ins li{margin-bottom:4px}
+.pitch{background:repeating-linear-gradient(180deg,#2f8f55 0,#2f8f55 54px,#2a834e 54px,#2a834e 108px);border:2px solid rgba(255,255,255,.7);border-radius:10px;padding:14px 2px;display:flex;flex-direction:column;gap:14px;position:relative;margin-top:10px}
+.pitch:before{content:'';position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px 0 0 -35px;border:2px solid rgba(255,255,255,.35);border-radius:50%}
+.pr{display:flex;justify-content:space-around;position:relative;z-index:1}
+.pp{width:62px;text-align:center}
+.jr{position:relative;width:38px;height:38px;border-radius:50%;margin:0 auto 2px;background:#fff;color:#16221b;font-size:.62rem;font-weight:700;display:flex;align-items:center;justify-content:center;border:3px solid var(--accent)}
+.jr.red{border-color:#d9534f;background:#fde3e1}.jr.amb{border-color:#e0a82e;background:#fff3cc}
+.cb{position:absolute;top:-7px;left:-7px;width:17px;height:17px;border-radius:50%;background:#16221b;color:#fff;font-size:.65rem;display:flex;align-items:center;justify-content:center}
+.cb.v{background:#6b7a72}
+.pn{background:#fff;color:#16221b;font-size:.68rem;font-weight:700;border-radius:3px;padding:0 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ps{margin-top:2px}.ps .chip{display:block;font-size:.64rem;border-radius:3px;padding:1px 2px;white-space:normal}
+.benchbox{margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 2px}
+.benchbox .pn{border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.rec{margin-top:14px}.rec h2{margin-top:0}.rec ul{padding:0 18px;margin:6px 0}.rec li{margin-bottom:10px}
+.rec small{color:var(--muted);display:block}.best{font-size:1.15rem;font-weight:700}
+.fm{color:var(--muted);font-size:.85rem}
+.cd{font-weight:700;font-size:1.1rem;color:var(--accent);margin:-6px 0 14px}
+.chip.lv{background:#16221b;color:#fff;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>مساعد الفانتازي (FPL)</h1>
+  <p class="sub" id="sub">بيحمّل البيانات... لو أول زيارة ممكن ياخد حوالي دقيقة لأن السيرفر بيصحى من النوم.</p>
+  <div class="cd" id="cd"></div>
+  <div id="app" hidden>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-t="my">فريقي</button>
+      <button role="tab" aria-selected="false" data-t="lg">الدوري الخاص</button>
+      <button role="tab" aria-selected="false" data-t="fdr">صعوبة المباريات</button>
+      <button role="tab" aria-selected="false" data-t="cmp">مقارنة لاعبين</button>
+    </div>
+    <section id="fdr" hidden><div class="scroll"><table id="fdrT"></table></div></section>
+    <section id="cmp" hidden>
+      <div class="row">
+        <label>اللاعب الأول<input id="p1" list="plist" autocomplete="off"></label>
+        <label>اللاعب التاني<input id="p2" list="plist" autocomplete="off"></label>
+      </div>
+      <datalist id="plist"></datalist>
+      <div class="card"><div class="cmp" id="cmpOut"></div><div class="verdict" id="verdict"></div><div class="warn" id="warn"></div></div>
+    </section>
+    <section id="px" hidden>
+      <p class="sub">تقدير مبني على صافي التحويلات في الجولة الحالية. مش حساب رسمي من FPL، لكنه مؤشر كويس.</p>
+      <h2>مرشحين للغلا</h2><div class="card" id="rise"></div>
+      <h2>مرشحين للرخص</h2><div class="card" id="fall"></div>
+    </section>
+    <section id="my">
+      <div class="row">
+        <label>رقم فريقك (Team ID)<input id="tid" inputmode="numeric" placeholder="مثال: 123456"></label>
+        <label style="flex:0 0 auto;justify-content:flex-end"><button class="go" id="tgo">اعرض فريقي</button></label>
+      </div>
+      <p class="sub">الرقم موجود في رابط صفحة Points على موقع FPL: fantasy.premierleague.com/entry/<b>رقمك</b>/event/...</p>
+      <div id="myOut"></div>
+    </section>
+    <section id="lg" hidden>
+      <div class="row">
+        <label>رقم الدوري (League ID)<input id="lid" inputmode="numeric" placeholder="مثال: 314"></label>
+        <label style="flex:0 0 auto;justify-content:flex-end"><button class="go" id="lgo">اعرض الدوري</button></label>
+      </div>
+      <p class="sub">الصق رابط صفحة الدوري من موقع FPL أو اكتب الرقم اللي بعد leagues/. بيدعم الدوريات الكلاسيك بس.</p>
+      <div id="lgOut"></div>
+    </section>
+  </div>
+  <div class="err" id="err" hidden></div>
+</div>
+<script>
+var HORIZON = 5, POS = {1:'حارس',2:'مدافع',3:'وسط',4:'مهاجم'};
+function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}
+function get(u){return fetch(u).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})}
 
-Promise.all([get('/api/bootstrap'),get('/api/fixtures')]).then(function(r){init(r[0],r[1])}).catch(function(e){ 
- document.getElementById('sub').textContent=''; 
- var el=document.getElementById('err');el.hidden=false; 
- el.innerHTML='مقدرتش أحمّل بيانات FPL ('+esc(e.message)+'). اتأكد إن السيرفر شغال وإن عندك نت، وجرب تاني بعد دقيقة.'; 
- });
+Promise.all([get('/api/bootstrap'),get('/api/fixtures')]).then(function(r){init(r[0],r[1])}).catch(function(e){
+  document.getElementById('sub').textContent='';
+  var el=document.getElementById('err');el.hidden=false;
+  el.innerHTML='مقدرتش أحمّل بيانات FPL ('+esc(e.message)+'). اتأكد إن السيرفر شغال وإن عندك نت، وجرب تاني بعد دقيقة.';
+});
 
-function init(b,fx){ 
- var teams={};b.teams.forEach(function(t){teams[t.id]=t}); 
- var ev=b.events.find(function(e){return e.is_next})||b.events.find(function(e){return e.is_current}); 
- var start=ev.id, gws=[];for(var i=0;i<HORIZON&&start+i<=38;i++)gws.push(start+i); 
- var dl=new Date(ev.deadline_time).toLocaleString('ar-EG',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}); 
- document.getElementById('sub').textContent='الجولة '+ev.id+' — الديدلاين: '+dl; 
- document.getElementById('app').hidden=false;
+function init(b,fx){
+  var teams={};b.teams.forEach(function(t){teams[t.id]=t});
+  var ev=b.events.find(function(e){return e.is_next})||b.events.find(function(e){return e.is_current});
+  var start=ev.id, gws=[];for(var i=0;i<HORIZON&&start+i<=38;i++)gws.push(start+i);
+  var dl=new Date(ev.deadline_time).toLocaleString('ar-EG',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+  document.getElementById('sub').textContent='الجولة '+ev.id+' — الديدلاين: '+dl;
+  var dd=new Date(ev.deadline_time);
+  function tick(){var d=dd-new Date(),el=document.getElementById('cd');
+    if(d<=0){el.textContent='الديدلاين عدّى';return}
+    var D=Math.floor(d/864e5),H=Math.floor(d%864e5/36e5),M=Math.floor(d%36e5/6e4),S=Math.floor(d%6e4/1e3);
+    el.textContent='باقي على الديدلاين: '+(D?D+' يوم ':'')+H+' ساعة '+M+' دقيقة '+S+' ثانية'}
+  tick();setInterval(tick,1000);
+  document.getElementById('app').hidden=false;
 
- // صعوبة المباريات 
- var by={};Object.keys(teams).forEach(function(id){by[id]={};gws.forEach(function(g){by[id][g]=[]})}); 
- fx.forEach(function(f){ 
- if(gws.indexOf(f.event)<0)return; 
- by[f.team_h][f.event].push({o:teams[f.team_a].short_name,h:true,d:f.team_h_difficulty}); 
- by[f.team_a][f.event].push({o:teams[f.team_h].short_name,h:false,d:f.team_a_difficulty}); 
- }); 
- var rows=Object.keys(teams).map(function(id){ 
- var all=[];gws.forEach(function(g){all=all.concat(by[id][g])}); 
- var avg=all.length?all.reduce(function(a,x){return a+x.d},0)/all.length:99; 
- return {id:id,name:teams[id].name,avg:avg}; 
- }).sort(function(a,b){return a.avg-b.avg}); 
- var fdrAvg={};rows.forEach(function(r){fdrAvg[r.id]=r.avg}); 
- var h='<tr><th></th>'+gws.map(function(g){return '<th>ج'+g+'</th>'}).join('')+'<th>المتوسط</th></tr>'; 
- rows.forEach(function(r){ 
- h+='<tr><td class="team">'+esc(r.name)+'</td>'+gws.map(function(g){ 
- var l=by[r.id][g];if(!l.length)return '<td class="fx blank">—</td>'; 
- var m=Math.round(l.reduce(function(a,x){return a+x.d},0)/l.length); 
- return '<td class="fx d'+m+'">'+l.map(function(x){return esc(x.o)+' ('+(x.h?'ب':'خ')+')'}).join('<br>')+'</td>'; 
- }).join('')+'<td class="avg">'+(r.avg<99?r.avg.toFixed(1):'—')+'</td></tr>'; 
- }); 
- document.getElementById('fdrT').innerHTML=h+''; 
- document.getElementById('fdr').insertAdjacentHTML('afterbegin','<p class="sub">أخضر = أسهل. ب = بالبيت، خ = خارج الأرض. الصف فيه مباراتين = دبل جيم ويك. مرتبة حسب أسهل '+gws.length+' جولات.</p>');
+  // صعوبة المباريات
+  var by={};Object.keys(teams).forEach(function(id){by[id]={};gws.forEach(function(g){by[id][g]=[]})});
+  fx.forEach(function(f){
+    if(gws.indexOf(f.event)<0)return;
+    by[f.team_h][f.event].push({o:teams[f.team_a].short_name,h:true,d:f.team_h_difficulty});
+    by[f.team_a][f.event].push({o:teams[f.team_h].short_name,h:false,d:f.team_a_difficulty});
+  });
+  var rows=Object.keys(teams).map(function(id){
+    var all=[];gws.forEach(function(g){all=all.concat(by[id][g])});
+    var avg=all.length?all.reduce(function(a,x){return a+x.d},0)/all.length:99;
+    return {id:id,name:teams[id].name,avg:avg};
+  }).sort(function(a,b){return a.avg-b.avg});
+  var fdrAvg={};rows.forEach(function(r){fdrAvg[r.id]=r.avg});
+  var h='<tr><th></th>'+gws.map(function(g){return '<th>ج'+g+'</th>'}).join('')+'<th>المتوسط</th></tr>';
+  rows.forEach(function(r){
+    h+='<tr><td class="team">'+esc(r.name)+'</td>'+gws.map(function(g){
+      var l=by[r.id][g];if(!l.length)return '<td class="fx blank">—</td>';
+      var m=Math.round(l.reduce(function(a,x){return a+x.d},0)/l.length);
+      return '<td class="fx d'+m+'">'+l.map(function(x){return esc(x.o)+' ('+(x.h?'ب':'خ')+')'}).join('<br>')+'</td>';
+    }).join('')+'<td class="avg">'+(r.avg<99?r.avg.toFixed(1):'—')+'</td></tr>';
+  });
+  document.getElementById('fdrT').innerHTML=h+'';
+  document.getElementById('fdr').insertAdjacentHTML('afterbegin','<p class="sub">أخضر = أسهل. ب = بالبيت، خ = خارج الأرض. الصف فيه مباراتين = دبل جيم ويك. مرتبة حسب أسهل '+gws.length+' جولات.</p>');
 
- // مقارنة لاعبين 
- var key={},pl=b.elements; 
- pl.forEach(function(p){p._k=p.web_name+' ('+teams[p.team].short_name+')';key[p._k]=p}); 
- document.getElementById('plist').innerHTML=pl.slice().sort(function(a,b){return b.total_points-a.total_points}).map(function(p){return '<option value="'+esc(p._k)+'">'}).join(''); 
- var top=pl.slice().sort(function(a,b){return b.total_points-a.total_points}); 
- var i1=document.getElementById('p1'),i2=document.getElementById('p2'); 
- i1.value=top[0]._k;i2.value=top[1]._k; 
- var ROWS=[['السعر',function(p){return p.now_cost/10},'£',-1],['نقاط الموسم',function(p){return p.total_points},'',1], 
- ['الفورمة',function(p){return +p.form},'',1],['xG لكل ٩٠ دقيقة',function(p){return +p.expected_goals_per_90},'',1], 
- ['xA لكل ٩٠ دقيقة',function(p){return +p.expected_assists_per_90},'',1],['الملكية %',function(p){return +p.selected_by_percent},'',0], 
- ['صعوبة المباريات',function(p){return +(fdrAvg[p.team]).toFixed(1)},'',-1]]; 
- function score(p){return +p.form*1.6+(+p.expected_goals_per_90+ +p.expected_assists_per_90)*8+(4-fdrAvg[p.team])*1.5} 
- function cmp(){ 
- var a=key[i1.value],c=key[i2.value],out=document.getElementById('cmpOut'),v=document.getElementById('verdict'),w=document.getElementById('warn'); 
- if(!a||!c){out.innerHTML='';v.textContent='اختار لاعبين من القائمة (ابدأ اكتب اسم اللاعب).';w.textContent='';return} 
- var s='<div class="head">'+esc(a.web_name)+'</div><div class="l">'+esc(POS[a.element_type])+' / '+esc(POS[c.element_type])+'</div><div class="head">'+esc(c.web_name)+'</div>'; 
- ROWS.forEach(function(r){ 
- var x=r[1](a),y=r[1](c),win=r[3]===0||x===y?0:((x>y)===(r[3]>0)?1:2); 
- s+='<div class="v'+(win===1?' win':'')+'">'+x+'</div><div class="l">'+r[0]+'</div><div class="v'+(win===2?' win':'')+'">'+y+'</div>'; 
- }); 
- out.innerHTML=s; 
- if(a===c){v.textContent='اختار لاعبين مختلفين.';w.textContent='';return} 
- var best=score(a)>=score(c)?a:c,oth=best===a?c:a; 
- v.textContent='الترشيح: '+best.web_name+'. فورمته ومعدل xG+xA ومباريات الجولات الجاية أحسن من '+oth.web_name+'.'; 
- var n=[a,c].filter(function(p){return p.news}).map(function(p){return p.web_name+': '+p.news}).join(' | '); 
- w.textContent=(a.element_type!==c.element_type?'تنبيه: اللاعبين في مراكز مختلفة فمقارنة xG مش عادلة. ':'')+(n?'أخبار: '+n:''); 
- } 
- i1.oninput=i2.oninput=cmp;cmp();
+  // مقارنة لاعبين
+  var key={},pl=b.elements;
+  pl.forEach(function(p){p._k=p.web_name+' ('+teams[p.team].short_name+')';key[p._k]=p});
+  document.getElementById('plist').innerHTML=pl.slice().sort(function(a,b){return b.total_points-a.total_points}).map(function(p){return '<option value="'+esc(p._k)+'">'}).join('');
+  var top=pl.slice().sort(function(a,b){return b.total_points-a.total_points});
+  var i1=document.getElementById('p1'),i2=document.getElementById('p2');
+  i1.value=top[0]._k;i2.value=top[1]._k;
+  var ROWS=[['السعر',function(p){return p.now_cost/10},'£',-1],['نقاط الموسم',function(p){return p.total_points},'',1],
+   ['الفورمة',function(p){return +p.form},'',1],['xG لكل ٩٠ دقيقة',function(p){return +p.expected_goals_per_90},'',1],
+   ['xA لكل ٩٠ دقيقة',function(p){return +p.expected_assists_per_90},'',1],['الملكية %',function(p){return +p.selected_by_percent},'',0],
+   ['صعوبة المباريات',function(p){return +(fdrAvg[p.team]).toFixed(1)},'',-1]];
+  function score(p){return +p.form*1.6+(+p.expected_goals_per_90+ +p.expected_assists_per_90)*8+(4-fdrAvg[p.team])*1.5}
+  function cmp(){
+    var a=key[i1.value],c=key[i2.value],out=document.getElementById('cmpOut'),v=document.getElementById('verdict'),w=document.getElementById('warn');
+    if(!a||!c){out.innerHTML='';v.textContent='اختار لاعبين من القائمة (ابدأ اكتب اسم اللاعب).';w.textContent='';return}
+    var s='<div class="head">'+esc(a.web_name)+'</div><div class="l">'+esc(POS[a.element_type])+' / '+esc(POS[c.element_type])+'</div><div class="head">'+esc(c.web_name)+'</div>';
+    ROWS.forEach(function(r){
+      var x=r[1](a),y=r[1](c),win=r[3]===0||x===y?0:((x>y)===(r[3]>0)?1:2);
+      s+='<div class="v'+(win===1?' win':'')+'">'+x+'</div><div class="l">'+r[0]+'</div><div class="v'+(win===2?' win':'')+'">'+y+'</div>';
+    });
+    out.innerHTML=s;
+    if(a===c){v.textContent='اختار لاعبين مختلفين.';w.textContent='';return}
+    var best=score(a)>=score(c)?a:c,oth=best===a?c:a;
+    v.textContent='الترشيح: '+best.web_name+'. فورمته ومعدل xG+xA ومباريات الجولات الجاية أحسن من '+oth.web_name+'.';
+    var n=[a,c].filter(function(p){return p.news}).map(function(p){return p.web_name+': '+p.news}).join(' | ');
+    w.textContent=(a.element_type!==c.element_type?'تنبيه: اللاعبين في مراكز مختلفة فمقارنة xG مش عادلة. ':'')+(n?'أخبار: '+n:'');
+  }
+  i1.oninput=i2.oninput=cmp;cmp();
 
- // تغير الأسعار 
- var net=function(p){return p.transfers_in_event-p.transfers_out_event}; 
- var sorted=pl.filter(function(p){return p.status!=='u'}).sort(function(a,b){return net(b)-net(a)}); 
- var mx=Math.max(1,Math.abs(net(sorted[0])),Math.abs(net(sorted[sorted.length-1]))); 
- function list(a,up){return a.map(function(p){var n=net(p); 
- return '<div class="pl"><div class="n">'+esc(p.web_name)+'<small>'+esc(teams[p.team].name)+' · £'+(p.now_cost/10)+'</small></div>' 
- +'<div class="bar"><i style="width:'+Math.round(Math.abs(n)/mx*100)+'%;background:var(--'+(up?'up':'down')+')"></i></div>' 
- +'<div class="tag '+(up?'up':'down')+'">'+(n>0?'+':'')+Math.round(n/1000)+'K</div></div>'}).join('')} 
- document.getElementById('rise').innerHTML=list(sorted.slice(0,8),true); 
- document.getElementById('fall').innerHTML=list(sorted.slice(-8).reverse(),false);
+  // تغير الأسعار
+  var net=function(p){return p.transfers_in_event-p.transfers_out_event};
+  var sorted=pl.filter(function(p){return p.status!=='u'}).sort(function(a,b){return net(b)-net(a)});
+  var mx=Math.max(1,Math.abs(net(sorted[0])),Math.abs(net(sorted[sorted.length-1])));
+  function list(a,up){return a.map(function(p){var n=net(p);
+    return '<div class="pl"><div class="n">'+esc(p.web_name)+'<small>'+esc(teams[p.team].name)+' · £'+(p.now_cost/10)+'</small></div>'
+    +'<div class="bar"><i style="width:'+Math.round(Math.abs(n)/mx*100)+'%;background:var(--'+(up?'up':'down')+')"></i></div>'
+    +'<div class="tag '+(up?'up':'down')+'">'+(n>0?'+':'')+Math.round(n/1000)+'K</div></div>'}).join('')}
+  document.getElementById('rise').innerHTML=list(sorted.slice(0,8),true);
+  document.getElementById('fall').innerHTML=list(sorted.slice(-8).reverse(),false);
 
- // فريقي 
- var byId={};pl.forEach(function(p){byId[p.id]=p}); 
- function chips(t){var s='';gws.slice(0,3).forEach(function(g){var l=by[t][g]; 
- if(!l.length)s+='<span class="chip blank">—</span>'; 
- l.forEach(function(x){s+='<span class="chip d'+x.d+'">'+esc(x.o)+' '+(x.h?'ب':'خ')+'</span>'})});return s} 
- function prow(p,pk){ 
- var bad=p.status!=='a'||p.news; 
- var flag=bad?'<div class="flag">'+esc(p.news||'مش متاح')+(p.chance_of_playing_next_round!=null?' ('+p.chance_of_playing_next_round+'%)':'')+'</div>':''; 
- var tag=pk.is_captain?' (C)':pk.is_vice_captain?' (V)':''; 
- return '<div class="pl"><div class="n">'+esc(p.web_name)+tag+'<small>'+POS[p.element_type]+' · '+esc(teams[p.team].short_name)+' · £'+(p.now_cost/10)+'</small>'+flag+'</div><div class="chips">'+chips(p.team)+'</div></div>'; 
- } 
- function avail(p){return p.status==='a'&&(p.chance_of_playing_next_round==null||p.chance_of_playing_next_round>=75)} 
- function nextD(p){var l=by[p.team][gws[0]];if(!l.length)return null; 
- return {d:l.reduce(function(a,x){return a+x.d},0)/l.length,n:l.length,h:l.some(function(x){return x.h}), 
- o:l.map(function(x){return x.o}).join(' و '),s:l.map(function(x){return x.o+(x.h?' ب':' خ')}).join('+')}} 
- function cscore(p){var n=nextD(p);if(!n)return -99;var pt=Math.min(1,p.minutes/(90*Math.max(1,ev.id-1))); 
- return +p.form*1.4+(+p.expected_goals_per_90+ +p.expected_assists_per_90)*10+(5-n.d)*1.2+(n.n-1)*2.5+(n.h?0.6:0)+(+p.points_per_game)*0.6+pt*2} 
- function pcard(p,pk){ 
- var warn=!avail(p),red=p.status==='i'||p.status==='s'||p.status==='u'||(p.chance_of_playing_next_round!=null&&p.chance_of_playing_next_round<=25); 
- var n=nextD(p),chip=n?'<span class="chip d'+Math.round(n.d)+'">'+esc(n.s)+'</span>':'<span class="chip blank">—</span>'; 
- var cb=pk.is_captain?'<b class="cb">C</b>':pk.is_vice_captain?'<b class="cb v">V</b>':''; 
- return '<div class="pp"><div class="jr'+(warn?(red?' red':' amb'):'')+'">'+esc(teams[p.team].short_name)+cb+'</div><div class="pn">'+esc(p.web_name)+'</div><div class="ps">'+chip+'</div></div>'; 
- } 
- function showTeam(en,pk,gw){ 
- var picks=pk.picks.slice().sort(function(a,b){return a.position-b.position}); 
- var xi=picks.filter(function(x){return x.position<=11}),bench=picks.filter(function(x){return x.position>11}); 
- var eh=pk.entry_history,xiP=xi.map(function(x){return byId[x.element]}); 
- var rows=[1,2,3,4].map(function(t){return '<div class="pr">'+xi.filter(function(x){return byId[x.element].element_type===t}).map(function(x){return pcard(byId[x.element],x)}).join('')+'</div>'}).join(''); 
- var fm=[2,3,4].map(function(t){return xiP.filter(function(p){return p.element_type===t}).length}).join('-'); 
- var bn=bench.map(function(x){return pcard(byId[x.element],x)}).join('');
 
- // أحسن كابتن 
- var capPick=picks.filter(function(x){return x.is_captain})[0],cur=byId[capPick.element]; 
- var cands=xiP.filter(avail).sort(function(a,b){return cscore(b)-cscore(a)}),capHtml; 
- if(!cands.length||cscore(cands[0])<-50){capHtml='<p>مفيش لاعب متاح عنده مباراة في الجولة الجاية.</p>'} 
- else{ 
- var b1=cands[0],n=nextD(b1),r=[],af=xiP.reduce(function(a,p){return a+ +p.form},0)/xiP.length; 
- r.push('الفورمة: '+b1.form+' (متوسط تشكيلتك '+af.toFixed(1)+')'); 
- r.push('الجولة الجاية: '+esc(n.o)+(n.h?' بالبيت':' خارج الأرض')+'، صعوبة '+n.d.toFixed(1)+' من ٥'+(n.n>1?'، ودبل جيم ويك ('+n.n+' مباريات) يعني فرص نقاط أكتر':'')); 
- r.push('التهديد: xG+xA = '+(+b1.expected_goals_per_90+ +b1.expected_assists_per_90).toFixed(2)+' لكل ٩٠ دقيقة'); 
- r.push('متوسط نقاطه '+b1.points_per_game+' في المباراة'); 
- var nc=nextD(cur),why=b1.id===cur.id?'ده نفس اختيارك الحالي، وقرارك سليم.':'اختيارك الحالي '+esc(cur.web_name)+' (فورمة '+cur.form+'، '+(nc?'مباراته '+esc(nc.o)+' صعوبة '+nc.d.toFixed(1):'مفيش مباراة له')+') ترتيبه أقل.'; 
- capHtml='<div class="best">'+esc(b1.web_name)+' <span class="fm">'+esc(teams[b1.team].name)+'</span></div><p><b>ليه هو؟</b></p><ul>'+r.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><p>'+why+'</p>' 
- +(cands[1]?'<p>نائب الكابتن المقترح: <b>'+esc(cands[1].web_name)+'</b></p>':'') 
- +'<small class="fm">الترشيح من الأرقام بس، ومش بيعرف التشكيلة المتوقعة أو مين بيضرب الجزاءات.</small>'; 
- }
+  // فريقي
+  var byId={};pl.forEach(function(p){byId[p.id]=p});
+  function chips(t){var s='';gws.slice(0,3).forEach(function(g){var l=by[t][g];
+    if(!l.length)s+='<span class="chip blank">—</span>';
+    l.forEach(function(x){s+='<span class="chip d'+x.d+'">'+esc(x.o)+' '+(x.h?'ب':'خ')+'</span>'})});return s}
+  function prow(p,pk){
+    var bad=p.status!=='a'||p.news;
+    var flag=bad?'<div class="flag">'+esc(p.news||'مش متاح')+(p.chance_of_playing_next_round!=null?' ('+p.chance_of_playing_next_round+'%)':'')+'</div>':'';
+    var tag=pk.is_captain?' (C)':pk.is_vice_captain?' (V)':'';
+    return '<div class="pl"><div class="n">'+esc(p.web_name)+tag+'<small>'+POS[p.element_type]+' · '+esc(teams[p.team].short_name)+' · £'+(p.now_cost/10)+'</small>'+flag+'</div><div class="chips">'+chips(p.team)+'</div></div>';
+  }
+  function avail(p){return p.status==='a'&&(p.chance_of_playing_next_round==null||p.chance_of_playing_next_round>=75)}
+  function nextD(p){var l=by[p.team][gws[0]];if(!l.length)return null;
+    return {d:l.reduce(function(a,x){return a+x.d},0)/l.length,n:l.length,h:l.some(function(x){return x.h}),
+      o:l.map(function(x){return x.o}).join(' و '),s:l.map(function(x){return x.o+(x.h?' ب':' خ')}).join('+')}}
+  function cscore(p){var n=nextD(p);if(!n)return -99;var pt=Math.min(1,p.minutes/(90*Math.max(1,ev.id-1)));
+    return +p.form*1.4+(+p.expected_goals_per_90+ +p.expected_assists_per_90)*10+(5-n.d)*1.2+(n.n-1)*2.5+(n.h?0.6:0)+(+p.points_per_game)*0.6+pt*2}
+  var live={};
+  function pcard(p,pk){
+    var warn=!avail(p),red=p.status==='i'||p.status==='s'||p.status==='u'||(p.chance_of_playing_next_round!=null&&p.chance_of_playing_next_round<=25);
+    var n=nextD(p),chip=n?'<span class="chip d'+Math.round(n.d)+'">'+esc(n.s)+'</span>':'<span class="chip blank">—</span>';
+    var cb=pk.is_captain?'<b class="cb">C</b>':pk.is_vice_captain?'<b class="cb v">V</b>':'';
+    return '<div class="pp"><div class="jr'+(warn?(red?' red':' amb'):'')+'">'+esc(teams[p.team].short_name)+cb+'</div><div class="pn">'+esc(p.web_name)+'</div><div class="ps">'+(live[p.id]!=null?'<span class="chip lv">'+(live[p.id]*pk.multiplier)+' نقطة</span>':chip)+'</div></div>';
+  }
+  function showTeam(en,pk,gw){
+    var picks=pk.picks.slice().sort(function(a,b){return a.position-b.position});
+    var xi=picks.filter(function(x){return x.position<=11}),bench=picks.filter(function(x){return x.position>11});
+    var eh=pk.entry_history,xiP=xi.map(function(x){return byId[x.element]});
+    var liveTot=null;if(Object.keys(live).length){liveTot=xi.reduce(function(a,x){return a+(live[x.element]||0)*x.multiplier},0)-eh.event_transfers_cost}
+    var rows=[1,2,3,4].map(function(t){return '<div class="pr">'+xi.filter(function(x){return byId[x.element].element_type===t}).map(function(x){return pcard(byId[x.element],x)}).join('')+'</div>'}).join('');
+    var fm=[2,3,4].map(function(t){return xiP.filter(function(p){return p.element_type===t}).length}).join('-');
+    var bn=bench.map(function(x){return pcard(byId[x.element],x)}).join('');
 
- // التبديلات 
- var inSq={},cnt={};picks.forEach(function(x){var p=byId[x.element];inSq[p.id]=1;cnt[p.team]=(cnt[p.team]||0)+1}); 
- var pool=pl.filter(function(p){return !inSq[p.id]&&avail(p)&&p.minutes>=Math.max(1,ev.id-1)*60}); 
- var opts=[]; 
- picks.forEach(function(x){ 
- var O=byId[x.element],fl=!avail(O),best=null; 
- if(x.position>11&&!fl)return; 
- pool.forEach(function(R){ 
- if(R.element_type!==O.element_type||R.now_cost>O.now_cost+eh.bank)return; 
- if(R.team!==O.team&&cnt[R.team]>=3)return; 
- var g=score(R)-score(O);if(!best||g>best.g)best={O:O,R:R,g:g,fl:fl}; 
- }); 
- if(best&&(best.fl||best.g>=1.5))opts.push(best); 
- }); 
- opts.sort(function(a,b){return (b.fl-a.fl)||(b.g-a.g)}); 
- var usedR={},sw=[]; 
- opts.forEach(function(o){if(sw.length<3&&!usedR[o.R.id]){usedR[o.R.id]=1;sw.push(o)}}); 
- var swHtml=sw.length?'<ul>'+sw.map(function(o){ 
- var O=o.O,R=o.R,w=[]; 
- if(o.fl)w.push(esc(O.web_name)+': '+esc(O.news||'مش متاح')); 
- if(+R.form>+O.form)w.push('فورمة '+esc(R.web_name)+' '+R.form+' مقابل '+O.form); 
- if(fdrAvg[R.team]<fdrAvg[O.team]-0.2)w.push('مبارياته أسهل ('+fdrAvg[R.team].toFixed(1)+' مقابل '+fdrAvg[O.team].toFixed(1)+')'); 
- var xr=+R.expected_goals_per_90+ +R.expected_assists_per_90,xo=+O.expected_goals_per_90+ +O.expected_assists_per_90; 
- if(xr>xo)w.push('xG+xA أعلى ('+xr.toFixed(2)+' مقابل '+xo.toFixed(2)+')'); 
- return '<li><b>بيع '+esc(O.web_name)+' (£'+O.now_cost/10+') واشتري '+esc(R.web_name)+' ('+esc(teams[R.team].short_name)+'، £'+R.now_cost/10+')</b><small>'+w.join('، ')+'</small></li>'}).join('')+'</ul><small class="fm">كل اقتراح محسوب لوحده على رصيدك £'+eh.bank/10+'. سعر البيع الفعلي ممكن يختلف شوية عن السعر الحالي.</small>' 
- :'<p>تشكيلتك سليمة ومفيش تبديل واضح يستاهل في حدود رصيدك.</p>';
+    // أحسن كابتن
+    var capPick=picks.filter(function(x){return x.is_captain})[0],cur=byId[capPick.element];
+    var cands=xiP.filter(avail).sort(function(a,b){return cscore(b)-cscore(a)}),capHtml;
+    if(!cands.length||cscore(cands[0])<-50){capHtml='<p>مفيش لاعب متاح عنده مباراة في الجولة الجاية.</p>'}
+    else{
+      var b1=cands[0],n=nextD(b1),r=[],af=xiP.reduce(function(a,p){return a+ +p.form},0)/xiP.length;
+      r.push('الفورمة: '+b1.form+' (متوسط تشكيلتك '+af.toFixed(1)+')');
+      r.push('الجولة الجاية: '+esc(n.o)+(n.h?' بالبيت':' خارج الأرض')+'، صعوبة '+n.d.toFixed(1)+' من ٥'+(n.n>1?'، ودبل جيم ويك ('+n.n+' مباريات) يعني فرص نقاط أكتر':''));
+      r.push('التهديد: xG+xA = '+(+b1.expected_goals_per_90+ +b1.expected_assists_per_90).toFixed(2)+' لكل ٩٠ دقيقة');
+      r.push('متوسط نقاطه '+b1.points_per_game+' في المباراة');
+      var nc=nextD(cur),why=b1.id===cur.id?'ده نفس اختيارك الحالي، وقرارك سليم.':'اختيارك الحالي '+esc(cur.web_name)+' (فورمة '+cur.form+'، '+(nc?'مباراته '+esc(nc.o)+' صعوبة '+nc.d.toFixed(1):'مفيش مباراة له')+') ترتيبه أقل.';
+      capHtml='<div class="best">'+esc(b1.web_name)+' <span class="fm">'+esc(teams[b1.team].name)+'</span></div><p><b>ليه هو؟</b></p><ul>'+r.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><p>'+why+'</p>'
+        +(cands[1]?'<p>نائب الكابتن المقترح: <b>'+esc(cands[1].web_name)+'</b></p>':'')
+        +'<small class="fm">الترشيح من الأرقام بس، ومش بيعرف التشكيلة المتوقعة أو مين بيضرب الجزاءات.</small>';
+    }
 
- document.getElementById('myOut').innerHTML= 
- '<div class="card"><h2 style="margin-top:0">'+esc(en.name)+'</h2><p class="sub">المدير: '+esc(en.player_first_name+' '+en.player_last_name)+' — التشكيلة زي ما كانت في الجولة '+gw+'. الجولة الجاية: ج'+gws[0]+'</p>' 
- +'<div class="stats"><div>الترتيب العام<b>'+(en.summary_overall_rank||0).toLocaleString('ar-EG')+'</b></div><div>النقاط<b>'+en.summary_overall_points+'</b></div><div>الرصيد<b>£'+(eh.bank/10)+'</b></div><div>قيمة الفريق<b>£'+(eh.value/10)+'</b></div></div>' 
- +'<div class="fm">التشكيلة '+fm+' — اللون على المباراة: أخضر = سهلة، أحمر = صعبة. إطار أحمر/أصفر = إصابة أو شك.</div>' 
- +'<div class="pitch">'+rows+'</div>' 
- +'<div class="benchbox"><div class="fm" style="padding:0 10px 6px">الدكة</div><div class="pr">'+bn+'</div></div></div>' 
- +'<div class="card rec"><h2>أحسن كابتن للجولة الجاية</h2>'+capHtml+'</div>' 
- +'<div class="card rec"><h2>تبديلات مقترحة</h2>'+swHtml+'</div>'; 
- } 
- function loadTeam(id){ 
- var out=document.getElementById('myOut');out.innerHTML='<p class="sub">بيحمّل فريقك...</p>'; 
- var cur=b.events.find(function(e){return e.is_current});var gw=cur?cur.id:Math.max(1,ev.id-1); 
- Promise.all([get('/api/entry/'+id),get('/api/picks/'+id+'/'+gw)]).then(function(r){ 
- showTeam(r[0],r[1],gw);try{localStorage.setItem('fplTeamId',id)}catch(e){} 
- }).catch(function(e){ 
- out.innerHTML='<div class="err">'+(/404/.test(e.message)?'الرقم ده مش موجود. اتأكد منه من رابط صفحة Points.':'حصلت مشكلة في تحميل الفريق ('+esc(e.message)+'). جرب تاني بعد شوية.')+'</div>'; 
- }); 
- } 
- var tid=document.getElementById('tid'); 
- document.getElementById('tgo').onclick=function(){var v=tid.value.trim();if(/^\d{1,9}$/.test(v))loadTeam(v);else document.getElementById('myOut').innerHTML='<div class="err">اكتب رقم الفريق (أرقام بس).</div>'}; 
- tid.onkeydown=function(e){if(e.key==='Enter')document.getElementById('tgo').click()}; 
- try{var saved=localStorage.getItem('fplTeamId');if(saved){tid.value=saved;loadTeam(saved)}}catch(e){}
+    // التبديلات
+    var inSq={},cnt={};picks.forEach(function(x){var p=byId[x.element];inSq[p.id]=1;cnt[p.team]=(cnt[p.team]||0)+1});
+    var pool=pl.filter(function(p){return !inSq[p.id]&&avail(p)&&p.minutes>=Math.max(1,ev.id-1)*60});
+    var opts=[];
+    picks.forEach(function(x){
+      var O=byId[x.element],fl=!avail(O),best=null;
+      if(x.position>11&&!fl)return;
+      pool.forEach(function(R){
+        if(R.element_type!==O.element_type||R.now_cost>O.now_cost+eh.bank)return;
+        if(R.team!==O.team&&cnt[R.team]>=3)return;
+        var g=score(R)-score(O);if(!best||g>best.g)best={O:O,R:R,g:g,fl:fl};
+      });
+      if(best&&(best.fl||best.g>=1.5))opts.push(best);
+    });
+    opts.sort(function(a,b){return (b.fl-a.fl)||(b.g-a.g)});
+    var usedR={},sw=[];
+    opts.forEach(function(o){if(sw.length<3&&!usedR[o.R.id]){usedR[o.R.id]=1;sw.push(o)}});
+    var swHtml=sw.length?'<ul>'+sw.map(function(o){
+      var O=o.O,R=o.R,w=[];
+      if(o.fl)w.push(esc(O.web_name)+': '+esc(O.news||'مش متاح'));
+      if(+R.form>+O.form)w.push('فورمة '+esc(R.web_name)+' '+R.form+' مقابل '+O.form);
+      if(fdrAvg[R.team]<fdrAvg[O.team]-0.2)w.push('مبارياته أسهل ('+fdrAvg[R.team].toFixed(1)+' مقابل '+fdrAvg[O.team].toFixed(1)+')');
+      var xr=+R.expected_goals_per_90+ +R.expected_assists_per_90,xo=+O.expected_goals_per_90+ +O.expected_assists_per_90;
+      if(xr>xo)w.push('xG+xA أعلى ('+xr.toFixed(2)+' مقابل '+xo.toFixed(2)+')');
+      return '<li><b>بيع '+esc(O.web_name)+' (£'+O.now_cost/10+') واشتري '+esc(R.web_name)+' ('+esc(teams[R.team].short_name)+'، £'+R.now_cost/10+')</b><small>'+w.join('، ')+'</small></li>'}).join('')+'</ul><small class="fm">كل اقتراح محسوب لوحده على رصيدك £'+eh.bank/10+'. سعر البيع الفعلي ممكن يختلف شوية عن السعر الحالي.</small>'
+      :'<p>تشكيلتك سليمة ومفيش تبديل واضح يستاهل في حدود رصيدك.</p>';
 
- var tabs=document.querySelectorAll('.tabs button'); 
- tabs.forEach(function(t){t.onclick=function(){tabs.forEach(function(x){x.setAttribute('aria-selected',x===t);document.getElementById(x.dataset.t).hidden=x!==t})}}); 
- } 
- </script> 
- </body> 
- </html>
+    document.getElementById('myOut').innerHTML=
+     '<div class="card"><h2 style="margin-top:0">'+esc(en.name)+'</h2><p class="sub">المدير: '+esc(en.player_first_name+' '+en.player_last_name)+' — التشكيلة زي ما كانت في الجولة '+gw+'. الجولة الجاية: ج'+gws[0]+'</p>'
+     +'<div class="stats"><div>الترتيب العام<b>'+(en.summary_overall_rank||0).toLocaleString('ar-EG')+'</b></div><div>النقاط<b>'+en.summary_overall_points+'</b></div>'+(liveTot!=null?'<div>نقاط الجولة لايف<b>'+liveTot+'</b></div>':'')+'<div>الرصيد<b>£'+(eh.bank/10)+'</b></div><div>قيمة الفريق<b>£'+(eh.value/10)+'</b></div></div>'
+     +'<div class="fm">التشكيلة '+fm+' — اللون على المباراة: أخضر = سهلة، أحمر = صعبة. إطار أحمر/أصفر = إصابة أو شك.</div>'
+     +'<div class="pitch">'+rows+'</div>'
+     +'<div class="benchbox"><div class="fm" style="padding:0 10px 6px">الدكة</div><div class="pr">'+bn+'</div></div></div>'
+     +'<div class="card rec"><h2>أحسن كابتن للجولة الجاية</h2>'+capHtml+'</div>'
+     +'<div class="card rec"><h2>تبديلات مقترحة</h2>'+swHtml+'</div>';
+  }
+  function loadTeam(id){
+    var out=document.getElementById('myOut');out.innerHTML='<p class="sub">بيحمّل فريقك...</p>';
+    var cur=b.events.find(function(e){return e.is_current});var gw=cur?cur.id:Math.max(1,ev.id-1);
+    Promise.all([get('/api/entry/'+id),get('/api/picks/'+id+'/'+gw),get('/api/live/'+gw).catch(function(){return null})]).then(function(r){
+      live={};if(r[2]&&cur&&!cur.finished)r[2].elements.forEach(function(e){live[e.id]=e.stats.total_points});showTeam(r[0],r[1],gw);try{localStorage.setItem('fplTeamId',id)}catch(e){}
+    }).catch(function(e){
+      out.innerHTML='<div class="err">'+(/404/.test(e.message)?'الرقم ده مش موجود. اتأكد منه من رابط صفحة Points.':'حصلت مشكلة في تحميل الفريق ('+esc(e.message)+'). جرب تاني بعد شوية.')+'</div>';
+    });
+  }
+  var tid=document.getElementById('tid');
+  document.getElementById('tgo').onclick=function(){var v=tid.value.trim();if(/^\d{1,9}$/.test(v))loadTeam(v);else document.getElementById('myOut').innerHTML='<div class="err">اكتب رقم الفريق (أرقام بس).</div>'};
+  tid.onkeydown=function(e){if(e.key==='Enter')document.getElementById('tgo').click()};
+  try{var saved=localStorage.getItem('fplTeamId');if(saved){tid.value=saved;loadTeam(saved)}}catch(e){}
+
+  var lid=document.getElementById('lid');
+  function loadLeague(id){
+    var out=document.getElementById('lgOut');out.innerHTML='<p class="sub">بيحمّل الدوري...</p>';
+    var cur=b.events.find(function(e){return e.is_current});var gw=cur?cur.id:Math.max(1,ev.id-1);
+    get('/api/league/'+id).then(function(d){
+      var rs=d.standings.results.slice(0,10);
+      return Promise.all(rs.map(function(r){return get('/api/picks/'+r.entry+'/'+gw).catch(function(){return null})})).then(function(pks){
+        var tally={};
+        var h='<div class="card"><h2 style="margin-top:0">'+esc(d.league.name)+'</h2><div class="scroll"><table style="min-width:420px"><tr><th>#</th><th>الفريق</th><th>الكابتن</th><th>الجولة</th><th>الإجمالي</th></tr>';
+        rs.forEach(function(r,i){var c='—',pk=pks[i];
+          if(pk){var cp=pk.picks.filter(function(x){return x.is_captain})[0];if(cp){c=byId[cp.element].web_name;tally[c]=(tally[c]||0)+1}}
+          var mv=r.last_rank&&r.last_rank!==r.rank?(r.rank<r.last_rank?'<span class="up">▲</span>':'<span class="down">▼</span>'):'';
+          h+='<tr><td>'+r.rank+' '+mv+'</td><td class="team">'+esc(r.entry_name)+'<br><small style="color:var(--muted)">'+esc(r.player_name)+'</small></td><td>'+esc(c)+'</td><td class="avg">'+r.event_total+'</td><td class="avg">'+r.total+'</td></tr>'});
+        h+='</table></div>';
+        var tk=Object.keys(tally).sort(function(a,b){return tally[b]-tally[a]});
+        if(tk.length)h+='<p class="sub" style="margin-top:12px">كباتن أول ١٠: '+tk.map(function(k){return esc(k)+' ('+tally[k]+')'}).join('، ')+'</p>';
+        out.innerHTML=h+'</div>';try{localStorage.setItem('fplLeagueId',id)}catch(e){}
+      })}).catch(function(e){out.innerHTML='<div class="err">'+(/404/.test(e.message)?'الدوري ده مش موجود. اتأكد من الرقم.':'مشكلة في تحميل الدوري ('+esc(e.message)+').')+'</div>'});
+  }
+  document.getElementById('lgo').onclick=function(){var v=lid.value.trim(),m=v.match(/leagues\/(\d{1,9})/);if(m)v=m[1];
+    if(/^\d{1,9}$/.test(v)){lid.value=v;loadLeague(v)}else document.getElementById('lgOut').innerHTML='<div class="err">اكتب رقم الدوري أو الصق رابطه.</div>'};
+  try{var sl=localStorage.getItem('fplLeagueId');if(sl)lid.value=sl}catch(e){}
+
+  var tabs=document.querySelectorAll('.tabs button');
+  tabs.forEach(function(t){t.onclick=function(){tabs.forEach(function(x){x.setAttribute('aria-selected',x===t);document.getElementById(x.dataset.t).hidden=x!==t})}});
+}
+</script>
+</body>
+</html>
