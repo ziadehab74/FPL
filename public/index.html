@@ -2,190 +2,149 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>مساعد الفانتازي (FPL)</title>
+<title>فانتاسي بالعربي</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1c7c43">
-<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap">
 <style>
-:root{--bg:#111815;--surface:#1a2420;--ink:#e8efea;--muted:#9aa9a0;--line:#2c3a34;--accent:#4cc27c;--accent-ink:#0d1a12;--accent-soft:rgba(76,194,124,.14);
---d1:#2e9e5b;--d2:#2f6b44;--d3:#6b6637;--d4:#8c5530;--d5:#d9534f;--dk:#e8efea;--d5k:#fff;--d1k:#fff;--up:#4cc27c;--down:#ef7b6e;color-scheme:dark}
+:root{--bg:#f1f4f2;--surface:#fff;--ink:#16221b;--muted:#5d6b63;--line:#d6ded9;--accent:#1c7c43;--accent-ink:#fff;
+--d1:#2e9e5b;--d2:#9bd3a8;--d3:#e9e3b4;--d4:#f0a97a;--d5:#d9534f;--dk:#16221b;--d5k:#fff;--d1k:#fff;--up:#1c7c43;--down:#c0392b;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#111815;--surface:#1a2420;--ink:#e8efea;--muted:#9aa9a0;--line:#2c3a34;--accent:#4cc27c;--accent-ink:#0d1a12;
+--d2:#2f6b44;--d3:#6b6637;--d4:#8c5530;--dk:#e8efea;--up:#4cc27c;--down:#ef7b6e;color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Readex Pro',Tahoma,Arial,sans-serif;line-height:1.7}
-.wrap{max-width:940px;margin:0 auto;padding:20px 16px 48px}
-h1{font-size:1.5rem;margin:8px 0 4px}h2{font-size:1.08rem;margin:0 0 10px}
-.sub{color:var(--muted);margin:0 0 14px;font-size:.92rem}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.5rem;margin:8px 0 4px}h2{font-size:1.05rem;margin:22px 0 6px}
+.sub{color:var(--muted);margin:0 0 16px;font-size:.95rem}
 .tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:18px;overflow-x:auto}
 .tabs button{font:inherit;background:none;border:0;padding:10px 14px;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}
 .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:700}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .scroll{overflow-x:auto}
-table{border-collapse:separate;border-spacing:3px;width:100%;min-width:520px}
+table{border-collapse:separate;border-spacing:3px;width:100%;min-width:600px}
 th{font-weight:500;color:var(--muted);font-size:.82rem;padding:4px}
 td.team{font-weight:700;white-space:nowrap;padding:0 8px}
-td.avg{text-align:center;font-weight:700}
+td.fx{text-align:center;border-radius:4px;padding:6px 2px;font-size:.8rem;min-width:70px}
+td.blank{background:var(--line);color:var(--muted)}
 .d1{background:var(--d1);color:var(--d1k)}.d2{background:var(--d2);color:var(--dk)}.d3{background:var(--d3);color:var(--dk)}
 .d4{background:var(--d4);color:var(--dk)}.d5{background:var(--d5);color:var(--d5k)}
-.row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;align-items:flex-end}
-.row label{flex:1 1 180px;display:flex;flex-direction:column;font-size:.85rem;color:var(--muted);gap:4px}
-input,select{font:inherit;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
-.go,.btn{font:inherit;padding:9px 14px;border-radius:8px;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer;font-weight:700}
-.btn.sec{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
-.btn.sm{padding:6px 11px;font-size:.82rem;border-radius:7px}
-.btn.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+td.avg{text-align:center;font-weight:700}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.row label{flex:1 1 200px;display:flex;flex-direction:column;font-size:.85rem;color:var(--muted);gap:4px}
+input{font:inherit;padding:9px 10px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px}
 .cmp{display:grid;grid-template-columns:1fr auto 1fr;gap:8px 12px;align-items:center}
 .cmp .v{font-weight:700}.cmp .l{color:var(--muted);font-size:.85rem;text-align:center}
 .cmp .v.win{color:var(--accent)}.cmp .v:nth-child(3n){text-align:left}.cmp .head{font-size:1.05rem;font-weight:700}
-.verdict{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:500}
+.verdict{margin-top:16px;padding:12px 14px;border-radius:6px;background:var(--accent);color:var(--accent-ink);font-weight:500}
 .warn{color:var(--down);font-size:.88rem;margin:10px 0 0}
 .pl{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .pl:last-child{border-bottom:0}.pl .n{flex:1}.pl .n small{display:block;color:var(--muted)}
-.click{cursor:pointer;text-decoration:underline;text-decoration-style:dotted}
-.up{color:var(--up)}.down{color:var(--down)}
-.err{background:var(--surface);border:1px solid var(--down);padding:14px;border-radius:10px}
-.chips{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
-.chip{font-size:.74rem;padding:2px 6px;border-radius:5px;white-space:nowrap}
+.bar{width:110px;height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%}
+.tag{font-weight:700;min-width:70px;text-align:left}.up{color:var(--up)}.down{color:var(--down)}
+.err{background:var(--surface);border:1px solid var(--down);padding:14px;border-radius:8px}
+.go{font:inherit;padding:9px 16px;border-radius:6px;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer;font-weight:700}
+.chips{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.chip{font-size:.75rem;padding:2px 6px;border-radius:4px;white-space:nowrap}
 .chip.blank{background:var(--line);color:var(--muted)}
-.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}.stats div{font-size:.8rem;color:var(--muted);background:var(--bg);border:1px solid var(--line);padding:8px 14px;border-radius:10px;min-width:104px;text-align:center}.stats b{display:block;font-size:1.05rem;color:var(--ink)}
-.pitch{background:repeating-linear-gradient(180deg,#2f8f55 0,#2f8f55 56px,#2a834e 56px,#2a834e 112px);border:2px solid rgba(255,255,255,.72);border-radius:14px;padding:16px 6px;display:flex;flex-direction:column;gap:14px;position:relative;margin-top:10px}
-.pitch:before{content:'';position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px 0 0 -37px;border:2px solid rgba(255,255,255,.35);border-radius:50%}
-.pr{display:flex;justify-content:space-around;position:relative;z-index:1;flex-wrap:wrap;gap:6px}
-.pp{width:80px;text-align:center;cursor:pointer;position:relative}
-.jr{position:relative;width:42px;height:42px;border-radius:50%;margin:0 auto 2px;background:#fff;color:#16221b;font-size:.64rem;font-weight:700;display:flex;align-items:center;justify-content:center;border:3px solid var(--accent);box-shadow:0 3px 8px rgba(0,0,0,.18)}
+.flag{color:var(--down);font-size:.82rem}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:14px}.stats div{font-size:.8rem;color:var(--muted)}.stats b{display:block;font-size:1.05rem;color:var(--ink)}
+.ins{margin:0 0 14px;padding:0 18px}.ins li{margin-bottom:4px}
+.pitch{background:repeating-linear-gradient(180deg,#2f8f55 0,#2f8f55 54px,#2a834e 54px,#2a834e 108px);border:2px solid rgba(255,255,255,.7);border-radius:10px;padding:14px 2px;display:flex;flex-direction:column;gap:14px;position:relative;margin-top:10px}
+.pitch:before{content:'';position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px 0 0 -35px;border:2px solid rgba(255,255,255,.35);border-radius:50%}
+.pr{display:flex;justify-content:space-around;position:relative;z-index:1}
+.pp{width:62px;text-align:center}
+.jr{position:relative;width:38px;height:38px;border-radius:50%;margin:0 auto 2px;background:#fff;color:#16221b;font-size:.62rem;font-weight:700;display:flex;align-items:center;justify-content:center;border:3px solid var(--accent)}
 .jr.red{border-color:#d9534f;background:#fde3e1}.jr.amb{border-color:#e0a82e;background:#fff3cc}
-.cb{position:absolute;top:-7px;left:-7px;width:19px;height:19px;border-radius:50%;background:#16221b;color:#fff;font-size:.66rem;display:flex;align-items:center;justify-content:center}
+.cb{position:absolute;top:-7px;left:-7px;width:17px;height:17px;border-radius:50%;background:#16221b;color:#fff;font-size:.65rem;display:flex;align-items:center;justify-content:center}
 .cb.v{background:#6b7a72}
-.pn{background:#fff;color:#16221b;font-size:.69rem;font-weight:700;border-radius:5px;padding:1px 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ps{margin-top:3px;display:flex;flex-direction:column;gap:2px}.ps .chip{font-size:.62rem;border-radius:4px;padding:1px 3px;white-space:normal}
-.benchbox{margin-top:10px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 6px}
-.benchbox .pn{border:1px solid var(--line);background:var(--surface);color:var(--ink)}
-.cd{font-weight:700;font-size:1.05rem;color:var(--accent);margin:4px 0 12px}
+.pn{background:#fff;color:#16221b;font-size:.68rem;font-weight:700;border-radius:3px;padding:0 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ps{margin-top:2px}.ps .chip{display:block;font-size:.64rem;border-radius:3px;padding:1px 2px;white-space:normal}
+.benchbox{margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 2px}
+.benchbox .pn{border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.rec{margin-top:14px}.rec h2{margin-top:0}.rec ul{padding:0 18px;margin:6px 0}.rec li{margin-bottom:10px}
+.rec small{color:var(--muted);display:block}.best{font-size:1.15rem;font-weight:700}
+.fm{color:var(--muted);font-size:.85rem}
+.cd{font-weight:700;font-size:1.1rem;color:var(--accent);margin:-6px 0 14px}
+.chip.lv{background:#16221b;color:#fff;font-weight:700}
 label.pk{position:relative}
-.sg{display:none;position:absolute;top:100%;right:0;left:0;z-index:10;background:var(--surface);border:1px solid var(--line);border-radius:8px;max-height:260px;overflow:auto;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.sg{display:none;position:absolute;top:100%;right:0;left:0;z-index:5;background:var(--surface);border:1px solid var(--line);border-radius:6px;max-height:290px;overflow:auto;box-shadow:0 6px 18px rgba(0,0,0,.25);color:var(--ink)}
 .op{padding:8px 10px;border-bottom:1px solid var(--line);cursor:pointer}.op small{display:block;color:var(--muted)}.op:hover{background:var(--bg)}
-.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
-.modal-bg.open{display:flex}
-.modal{background:var(--surface);border:1px solid var(--line);border-radius:14px;max-width:520px;width:100%;max-height:88vh;overflow:auto;padding:18px}
-.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
-.fgs{display:flex;gap:6px;margin-top:8px}.fg{flex:1;text-align:center}.fg small{display:block;color:var(--muted);font-size:.7rem}.fg .chip{display:block;margin-top:2px}
-.share-box{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
-
-/* كروت الكابتن والتبديلات */
-.cap-hero{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:stretch}
-@media (max-width:720px){.cap-hero{grid-template-columns:1fr}}
-.cap-main{background:linear-gradient(135deg,var(--accent-soft),transparent);border:1px solid var(--line);border-radius:12px;padding:14px}
-.cap-badge{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--accent);color:var(--accent-ink)}
-.cap-name{font-size:1.35rem;font-weight:700;margin:8px 0 2px}
-.cap-pills{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
-.pill{font-size:.78rem;padding:4px 9px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
-.cap-runners{display:flex;flex-direction:column;gap:8px}
-.runner{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-.runner small{display:block;color:var(--muted);font-size:.76rem}
-.sw-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.sw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-@media (max-width:780px){.sw-grid{grid-template-columns:1fr}}
-.sw-card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
-.sw-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.sw-pair{font-weight:700;font-size:.98rem;line-height:1.4}
-.sw-pair .out{color:var(--down)}.sw-pair .in{color:var(--up)}
-.delta-pill{font-size:.76rem;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
-.delta-pill.flag{background:rgba(239,123,110,.15);color:var(--down)}
-.meter{height:7px;background:var(--line);border-radius:999px;overflow:hidden;margin:2px 0 6px}
-.meter i{display:block;height:100%;background:var(--accent);border-radius:999px}
-.sw-meta{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted)}
-.sw-reasons{margin:0;padding:0 16px;font-size:.84rem;color:var(--ink)}
-.sw-reasons li{margin-bottom:3px}
-.sw-actions{display:flex;gap:8px;margin-top:auto}
+details{margin-top:10px}summary{cursor:pointer;color:var(--accent);font-weight:700}
+.sw{border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:14px;background:var(--bg)}
+.sw h3{margin:0 0 2px;font-size:1rem}
+.ct{min-width:0;border-collapse:collapse;border-spacing:0}
+.ct td,.ct th{padding:5px 6px;border-bottom:1px solid var(--line);font-size:.8rem;text-align:center}
+.ct td:first-child,.ct th:first-child{text-align:right;color:var(--muted)}
+.mb{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:3px}.mb i{display:block;height:100%;background:var(--muted)}
+td.w .mb i{background:var(--accent)}td.w .mv,td.w{font-weight:700;color:var(--accent)}
+.ct tr.tot td{font-size:.9rem}
+.fgs{display:flex;gap:4px;margin-top:2px}.fg{flex:1;text-align:center;min-width:0}.fg small{display:block;color:var(--muted);font-size:.65rem}.fg .chip{display:block;margin-bottom:2px;font-size:.66rem}
+.fxrow{margin:10px 0 4px;font-size:.85rem}.alts{font-size:.82rem;color:var(--muted);margin-top:10px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar">
-    <div>
-      <h1>مساعد الفانتازي (FPL)</h1>
-      <p class="sub" id="sub">بيحمّل البيانات...</p>
-    </div>
-    <button class="btn sec sm" id="installBtn" hidden>تثبيت التطبيق</button>
-  </div>
+  <h1>فانتاسي بالعربي</h1>
+  <p class="sub" id="sub">بيحمّل البيانات... لو أول زيارة ممكن ياخد حوالي دقيقة لأن السيرفر بيصحى من النوم.</p>
   <div class="cd" id="cd"></div>
-
   <div id="app" hidden>
     <div class="tabs" role="tablist">
       <button role="tab" aria-selected="true" data-t="my">فريقي</button>
       <button role="tab" aria-selected="false" data-t="lg">الدوري الخاص</button>
-      <button role="tab" aria-selected="false" data-t="df">لاعبين مظلومين</button>
+      <button role="tab" aria-selected="false" data-t="fdr">صعوبة المباريات</button>
       <button role="tab" aria-selected="false" data-t="cmp">مقارنة لاعبين</button>
+      <button role="tab" aria-selected="false" data-t="df">لاعبين مظلومين</button>
     </div>
-
-    <section id="my">
-      <div class="row">
-        <label>رقم فريقك (Team ID)<input id="tid" inputmode="numeric" placeholder="مثال: 7760944"></label>
-        <button class="go" id="tgo">اعرض فريقي</button>
-      </div>
-      <div id="myOut"></div>
-    </section>
-
-    <section id="lg" hidden>
-      <div class="row">
-        <label>رقم الدوري (League ID)<input id="lid" inputmode="numeric" placeholder="مثال: 314"></label>
-        <button class="go" id="lgo">اعرض الدوري</button>
-      </div>
-      <div id="lgOut"></div>
-    </section>
-
-    <section id="df" hidden>
-      <div class="row">
-        <label>المركز<select id="dpos"><option value="0">الكل</option><option value="1">حارس</option><option value="2">مدافع</option><option value="3">وسط</option><option value="4">مهاجم</option></select></label>
-        <label>أقصى سعر<select id="dpr"><option value="99">أي سعر</option><option value="5">5.0</option><option value="6">6.0</option><option value="7">7.0</option><option value="8">8.0</option><option value="10">10.0</option></select></label>
-      </div>
-      <p class="sub">لاعبين ملكيتهم أقل من ١٠٪ ومرتبين حسب معادلة التقييم الخاصة بكل مركز + مبارياتهم الجاية.</p>
-      <div class="card" id="dfOut"></div>
-    </section>
-
+    <section id="fdr" hidden><div class="scroll"><table id="fdrT"></table></div></section>
     <section id="cmp" hidden>
       <div class="row">
         <label class="pk">اللاعب الأول<input id="p1" autocomplete="off" placeholder="ابحث بالاسم أو الفريق"><div class="sg" id="sg1"></div></label>
         <label class="pk">اللاعب التاني<input id="p2" autocomplete="off" placeholder="ابحث بالاسم أو الفريق"><div class="sg" id="sg2"></div></label>
       </div>
+      <datalist id="plist"></datalist>
       <div class="card"><div class="cmp" id="cmpOut"></div><div class="verdict" id="verdict"></div><div class="warn" id="warn"></div></div>
+    </section>
+    <section id="px" hidden>
+      <p class="sub">تقدير مبني على صافي التحويلات في الجولة الحالية. مش حساب رسمي من FPL، لكنه مؤشر كويس.</p>
+      <h2>مرشحين للغلا</h2><div class="card" id="rise"></div>
+      <h2>مرشحين للرخص</h2><div class="card" id="fall"></div>
+    </section>
+    <section id="my">
+      <div class="row">
+        <label>رقم فريقك (Team ID)<input id="tid" inputmode="numeric" placeholder="مثال: 123456"></label>
+        <label style="flex:0 0 auto;justify-content:flex-end"><button class="go" id="tgo">اعرض فريقي</button></label>
+      </div>
+      <p class="sub">الرقم موجود في رابط صفحة Points على موقع FPL: fantasy.premierleague.com/entry/<b>رقمك</b>/event/...</p>
+      <div id="myOut"></div>
+    </section>
+    <section id="lg" hidden>
+      <div class="row">
+        <label>رقم الدوري (League ID)<input id="lid" inputmode="numeric" placeholder="مثال: 314"></label>
+        <label style="flex:0 0 auto;justify-content:flex-end"><button class="go" id="lgo">اعرض الدوري</button></label>
+      </div>
+      <p class="sub">الصق رابط صفحة الدوري من موقع FPL أو اكتب الرقم اللي بعد leagues/. بيدعم الدوريات الكلاسيك بس.</p>
+      <div id="lgOut"></div>
+    </section>
+    <section id="df" hidden>
+      <div class="row">
+        <label>المركز<select id="dpos"><option value="0">الكل</option><option value="1">حارس</option><option value="2">مدافع</option><option value="3">وسط</option><option value="4">مهاجم</option></select></label>
+        <label>أقصى سعر<select id="dpr"><option value="99">أي سعر</option><option value="5">5.0</option><option value="6">6.0</option><option value="7">7.0</option><option value="8">8.0</option><option value="10">10.0</option></select></label>
+      </div>
+      <p class="sub">لاعبين ملكيتهم أقل من ١٠٪ وفورمتهم ومبارياتهم الجاية كويسة، ومتاحين للعب.</p>
+      <div class="card" id="dfOut"></div>
     </section>
   </div>
   <div class="err" id="err" hidden></div>
 </div>
-
-<div class="modal-bg" id="playerModal" aria-hidden="true">
-  <div class="modal">
-    <div class="modal-head">
-      <h2 id="pmTitle" style="margin:0"></h2>
-      <button class="btn sec sm" id="pmClose">إغلاق</button>
-    </div>
-    <div id="pmBody"></div>
-  </div>
-</div>
-
 <script>
 var HORIZON = 5, POS = {1:'حارس',2:'مدافع',3:'وسط',4:'مهاجم'};
-var ROLE_WEIGHTS = {
-  1: {ep:12,form:7,ppg:6,xgi:1,def:28,ict:2,bps:10,fix:24,min:22,sp:0,val:14},
-  2: {ep:11,form:8,ppg:6,xgi:5,def:22,ict:3,bps:9,fix:26,min:20,sp:2,val:15},
-  3: {ep:12,form:11,ppg:6,xgi:14,def:0,ict:5,bps:4,fix:25,min:18,sp:5,val:14},
-  4: {ep:13,form:12,ppg:7,xgi:17,def:0,ict:5,bps:3,fix:24,min:18,sp:6,val:13}
-};
-
 function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}
 function get(u){return fetch(u).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})}
-
-var deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;var b=document.getElementById('installBtn');if(b)b.hidden=false});
-document.getElementById('installBtn').onclick=function(){if(!deferredPrompt)return;deferredPrompt.prompt();deferredPrompt.userChoice.then(function(){deferredPrompt=null;document.getElementById('installBtn').hidden=true})};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
 
 Promise.all([get('/api/bootstrap'),get('/api/fixtures')]).then(function(r){init(r[0],r[1])}).catch(function(e){
   document.getElementById('sub').textContent='';
   var el=document.getElementById('err');el.hidden=false;
-  el.innerHTML='مقدرتش أحمّل بيانات FPL ('+esc(e.message)+').';
+  el.innerHTML='مقدرتش أحمّل بيانات FPL ('+esc(e.message)+'). اتأكد إن السيرفر شغال وإن عندك نت، وجرب تاني بعد دقيقة.';
 });
 
 function init(b,fx){
@@ -202,265 +161,247 @@ function init(b,fx){
   tick();setInterval(tick,1000);
   document.getElementById('app').hidden=false;
 
+  // صعوبة المباريات
   var by={};Object.keys(teams).forEach(function(id){by[id]={};gws.forEach(function(g){by[id][g]=[]})});
   fx.forEach(function(f){
     if(gws.indexOf(f.event)<0)return;
     by[f.team_h][f.event].push({o:teams[f.team_a].short_name,h:true,d:f.team_h_difficulty});
     by[f.team_a][f.event].push({o:teams[f.team_h].short_name,h:false,d:f.team_a_difficulty});
   });
-  var fdrAvg={};
-  Object.keys(teams).forEach(function(id){
+  var rows=Object.keys(teams).map(function(id){
     var all=[];gws.forEach(function(g){all=all.concat(by[id][g])});
-    fdrAvg[id]=all.length?all.reduce(function(a,x){return a+x.d},0)/all.length:99;
+    var avg=all.length?all.reduce(function(a,x){return a+x.d},0)/all.length:99;
+    return {id:id,name:teams[id].name,avg:avg};
+  }).sort(function(a,b){return a.avg-b.avg});
+  var fdrAvg={};rows.forEach(function(r){fdrAvg[r.id]=r.avg});
+  var h='<tr><th></th>'+gws.map(function(g){return '<th>ج'+g+'</th>'}).join('')+'<th>المتوسط</th></tr>';
+  rows.forEach(function(r){
+    h+='<tr><td class="team">'+esc(r.name)+'</td>'+gws.map(function(g){
+      var l=by[r.id][g];if(!l.length)return '<td class="fx blank">—</td>';
+      var m=Math.round(l.reduce(function(a,x){return a+x.d},0)/l.length);
+      return '<td class="fx d'+m+'">'+l.map(function(x){return esc(x.o)+' ('+(x.h?'ب':'خ')+')'}).join('<br>')+'</td>';
+    }).join('')+'<td class="avg">'+(r.avg<99?r.avg.toFixed(1):'—')+'</td></tr>';
   });
+  document.getElementById('fdrT').innerHTML=h+'';
+  document.getElementById('fdr').insertAdjacentHTML('afterbegin','<p class="sub">أخضر = أسهل. ب = بالبيت، خ = خارج الأرض. الصف فيه مباراتين = دبل جيم ويك. مرتبة حسب أسهل '+gws.length+' جولات.</p>');
 
-  var pl=b.elements, byId={}, key={};
-  pl.forEach(function(p){byId[p.id]=p;p._k=p.web_name+' ('+teams[p.team].short_name+')';key[p._k]=p});
-
+  // مقارنة لاعبين
+  var key={},pl=b.elements;
+  pl.forEach(function(p){p._k=p.web_name+' ('+teams[p.team].short_name+')';key[p._k]=p});
+  document.getElementById('plist').innerHTML=pl.slice().sort(function(a,b){return b.total_points-a.total_points}).map(function(p){return '<option value="'+esc(p._k)+'">'}).join('');
+  var top=pl.slice().sort(function(a,b){return b.total_points-a.total_points});
+  var i1=document.getElementById('p1'),i2=document.getElementById('p2');
+  i1.value=top[0]._k;i2.value=top[1]._k;
+  var ROWS=[['السعر',function(p){return p.now_cost/10},'£',-1],['نقاط الموسم',function(p){return p.total_points},'',1],
+   ['الفورمة',function(p){return +p.form},'',1],['xG لكل ٩٠ دقيقة',function(p){return +p.expected_goals_per_90},'',1],
+   ['xA لكل ٩٠ دقيقة',function(p){return +p.expected_assists_per_90},'',1],['الملكية %',function(p){return +p.selected_by_percent},'',0],
+   ['صعوبة المباريات',function(p){return +(fdrAvg[p.team]).toFixed(1)},'',-1]];
+  var POOLMIN=Math.max(1,ev.id-1)*45,pools={},rc={};
+  [1,2,3,4].forEach(function(t){pools[t]=pl.filter(function(p){return p.element_type===t&&p.minutes>=POOLMIN})});
   function nn(v){return +v||0}
-  function fixS(t,n){var x=0;gws.slice(0,n||3).forEach(function(g){by[t][g].forEach(function(f){x+=5-f.d})});return x}
+  function fixS(t){var x=0;gws.slice(0,3).forEach(function(g){by[t][g].forEach(function(f){x+=5-f.d})});return x}
   function p90(p,v){return v/Math.max(1,p.minutes/90)}
   function mins(p){return Math.min(1,p.minutes/(90*Math.max(1,ev.id-1)))}
   function spv(p){return Math.min(10,(p.penalties_order===1?4:p.penalties_order===2?1.5:0)+(p.corners_and_indirect_freekicks_order>=1&&p.corners_and_indirect_freekicks_order<=2?3:0)+(p.direct_freekicks_order===1?3:0))}
-  var POOLMIN=Math.max(1,ev.id-1)*45, pools={};
-  [1,2,3,4].forEach(function(t){pools[t]=pl.filter(function(p){return p.element_type===t&&p.minutes>=POOLMIN})});
-
   var MET=[
-    {k:'ep',n:'النقاط المتوقعة',f:function(p){return nn(p.ep_next)}},
-    {k:'form',n:'الفورمة',f:function(p){return nn(p.form)}},
-    {k:'ppg',n:'متوسط النقاط',f:function(p){return nn(p.points_per_game)}},
-    {k:'xgi',n:'xGI / 90',f:function(p){return nn(p.expected_goal_involvements_per_90)}},
-    {k:'def',n:'متانة دفاعية',defOnly:1,f:function(p){return -nn(p.expected_goals_conceded_per_90)}},
-    {k:'ict',n:'ICT / 90',f:function(p){return p90(p,nn(p.ict_index))}},
-    {k:'bps',n:'BPS / 90',f:function(p){return p90(p,nn(p.bps))}},
-    {k:'fix',n:'سهولة ٣ جولات',f:function(p){return fixS(p.team,3)}},
-    {k:'min',n:'ثبات الدقايق',f:mins},
-    {k:'sp',n:'ثابتة وجزاءات',raw:1,f:spv},
-    {k:'val',n:'القيمة/السعر',f:function(p){return p.total_points/Math.max(1,p.now_cost/10)}}
+   {k:'ep',n:'النقاط المتوقعة للجولة الجاية (FPL)',w:10,f:function(p){return nn(p.ep_next)},s:function(p){return nn(p.ep_next).toFixed(1)}},
+   {k:'form',n:'الفورمة',w:8,f:function(p){return nn(p.form)},s:function(p){return nn(p.form)}},
+   {k:'ppg',n:'متوسط النقاط في المباراة',w:5,f:function(p){return nn(p.points_per_game)},s:function(p){return nn(p.points_per_game)}},
+   {k:'xgi',n:'xGI لكل ٩٠ دقيقة',w:6,f:function(p){return nn(p.expected_goal_involvements_per_90)},s:function(p){return nn(p.expected_goal_involvements_per_90).toFixed(2)}},
+   {k:'def',n:'xGC لكل ٩٠ (الأقل أحسن)',w:4,d:1,f:function(p){return -nn(p.expected_goals_conceded_per_90)},s:function(p){return nn(p.expected_goals_conceded_per_90).toFixed(2)}},
+   {k:'ict',n:'مؤشر ICT لكل ٩٠',w:3,f:function(p){return p90(p,nn(p.ict_index))},s:function(p){return p90(p,nn(p.ict_index)).toFixed(1)}},
+   {k:'bps',n:'نقاط BPS لكل ٩٠',w:2,f:function(p){return p90(p,nn(p.bps))},s:function(p){return p90(p,nn(p.bps)).toFixed(1)}},
+   {k:'fix',n:'سهولة مباريات ٣ جولات جاية (الأعلى أسهل)',w:30,f:function(p){return fixS(p.team)},s:function(p){return fixS(p.team).toFixed(0)}},
+   {k:'min',n:'ثبات الدقايق',w:20,f:mins,s:function(p){return Math.round(mins(p)*100)+'%'}},
+   {k:'sp',n:'الجزاءات والكرات الثابتة',w:2,raw:1,f:spv,s:function(p){return spv(p)>0?'بيضرب':'لا'}},
+   {k:'val',n:'القيمة مقابل السعر',w:15,f:function(p){return p.total_points/(p.now_cost/10)},s:function(p){return (p.total_points/(p.now_cost/10)).toFixed(1)+' نقطة/£'}}
   ];
-  var rc={};
-  function rate(p){
-    if(rc[p.id])return rc[p.id];
-    var wmap=ROLE_WEIGHTS[p.element_type]||ROLE_WEIGHTS[3], tw=0, ts=0, parts={};
-    MET.forEach(function(m){
-      var w=wmap[m.k]||0; if(!w)return;
-      if(m.defOnly&&p.element_type>2)return;
-      var v=m.f(p), sc, pool=pools[p.element_type];
-      if(m.raw)sc=v; else if(!pool.length)sc=5;
-      else{var c=0;for(var i=0;i<pool.length;i++)if(m.f(pool[i])<=v)c++;sc=c/pool.length*10}
-      parts[m.k]=sc; tw+=w; ts+=sc*w;
-    });
-    return rc[p.id]={tot:tw?ts/tw:0,parts:parts};
-  }
+  function rate(p){if(rc[p.id])return rc[p.id];var tw=0,ts=0,parts={};
+    MET.forEach(function(m){if(m.d&&p.element_type>2)return;
+      var v=m.f(p),sc,a=pools[p.element_type];
+      if(m.raw)sc=v;else if(!a.length)sc=5;else{var c=0;for(var i=0;i<a.length;i++)if(m.f(a[i])<=v)c++;sc=c/a.length*10}
+      parts[m.k]=sc;tw+=m.w;ts+=sc*m.w});
+    return rc[p.id]={tot:ts/tw,parts:parts}}
   function score(p){return rate(p).tot}
-
-  // صفحة اللاعب
-  var modal=document.getElementById('playerModal');
-  function openPlayer(id){
-    var p=byId[id]; if(!p)return;
-    document.getElementById('pmTitle').textContent=p.web_name+' ('+teams[p.team].short_name+')';
-    var fgs=gws.map(function(g){
-      var l=by[p.team][g];
-      return '<div class="fg"><small>ج'+g+'</small>'+(l.length?l.map(function(x){return '<span class="chip d'+x.d+'">'+esc(x.o)+' '+(x.h?'ب':'خ')+'</span>'}).join(''):'<span class="chip blank">—</span>')+'</div>';
-    }).join('');
-    document.getElementById('pmBody').innerHTML=
-      '<div class="stats"><div>المركز<b>'+POS[p.element_type]+'</b></div><div>السعر<b>£'+(p.now_cost/10)+'</b></div><div>النقاط<b>'+p.total_points+'</b></div><div>الملكية<b>'+p.selected_by_percent+'%</b></div><div>تقييم المركز<b>'+score(p).toFixed(1)+'/10</b></div></div>'
-      +(p.news?'<p class="warn">'+esc(p.news)+'</p>':'')
-      +'<p class="sub">xG/90: '+p.expected_goals_per_90+' · xA/90: '+p.expected_assists_per_90+' · الفورمة: '+p.form+'</p>'
-      +'<div class="fgs">'+fgs+'</div>';
-    modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
-  }
-  document.getElementById('pmClose').onclick=function(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true')};
-  modal.onclick=function(e){if(e.target===modal)document.getElementById('pmClose').click()};
-
-  // مقارنة لاعبين
-  var byPts=pl.slice().sort(function(a,b){return b.total_points-a.total_points});
-  var i1=document.getElementById('p1'),i2=document.getElementById('p2');
-  i1.value=byPts[0]._k; i2.value=byPts[1]._k;
-  function picker(inp,box){
-    function show(){
-      var q=key[inp.value]?'':inp.value.trim().toLowerCase();
-      var r=byPts.filter(function(p){return !q||(p.web_name+' '+teams[p.team].name+' '+teams[p.team].short_name).toLowerCase().indexOf(q)>=0}).slice(0,8);
-      box.innerHTML=r.map(function(p){return '<div class="op" data-k="'+esc(p._k)+'"><b>'+esc(p.web_name)+'</b><small>'+esc(teams[p.team].short_name)+' · '+POS[p.element_type]+' · £'+p.now_cost/10+'</small></div>'}).join('');
-      box.style.display='block';
-    }
-    inp.onfocus=function(){inp.select();show()}; inp.oninput=show;
-    box.onclick=function(e){var o=e.target.closest('.op');if(!o)return;inp.value=o.dataset.k;box.style.display='none';cmp()};
-    document.addEventListener('click',function(e){if(e.target!==inp&&!box.contains(e.target))box.style.display='none'});
-  }
-  picker(i1,document.getElementById('sg1')); picker(i2,document.getElementById('sg2'));
   function cmp(){
     var a=key[i1.value],c=key[i2.value],out=document.getElementById('cmpOut'),v=document.getElementById('verdict'),w=document.getElementById('warn');
-    if(!a||!c){out.innerHTML='';v.textContent='اختار لاعبين.';return}
-    var rows=[['السعر',a.now_cost/10,c.now_cost/10,-1],['نقاط الموسم',a.total_points,c.total_points,1],['الفورمة',+a.form,+c.form,1],['متوسط FDR',+(fdrAvg[a.team]||99).toFixed(1),+(fdrAvg[c.team]||99).toFixed(1),-1],['تقييم المركز',+score(a).toFixed(1),+score(c).toFixed(1),1]];
-    out.innerHTML='<div class="head"><span class="click" data-id="'+a.id+'">'+esc(a.web_name)+'</span></div><div class="l">'+POS[a.element_type]+' / '+POS[c.element_type]+'</div><div class="head"><span class="click" data-id="'+c.id+'">'+esc(c.web_name)+'</span></div>'+
-      rows.map(function(r){var win=r[1]===r[2]?0:((r[1]>r[2])===(r[3]>0)?1:2);return '<div class="v'+(win===1?' win':'')+'">'+r[1]+'</div><div class="l">'+r[0]+'</div><div class="v'+(win===2?' win':'')+'">'+r[2]+'</div>'}).join('');
-    out.querySelectorAll('[data-id]').forEach(function(el){el.onclick=function(){openPlayer(+el.dataset.id)}});
-    var best=score(a)>=score(c)?a:c, oth=best===a?c:a;
-    v.textContent='الترشيح: '+best.web_name+' ('+score(best).toFixed(1)+' مقابل '+score(oth).toFixed(1)+' بمعادلة المركز)';
-    w.textContent=a.element_type!==c.element_type?'مقارنة بين مركزين مختلفين — كل واحد متقيّم بمعادلة مركزه.':'';
+    if(!a||!c){out.innerHTML='';v.textContent='اختار لاعبين من القائمة (ابدأ اكتب اسم اللاعب).';w.textContent='';return}
+    var s='<div class="head">'+esc(a.web_name)+'</div><div class="l">'+esc(POS[a.element_type])+' / '+esc(POS[c.element_type])+'</div><div class="head">'+esc(c.web_name)+'</div>';
+    ROWS.forEach(function(r){
+      var x=r[1](a),y=r[1](c),win=r[3]===0||x===y?0:((x>y)===(r[3]>0)?1:2);
+      s+='<div class="v'+(win===1?' win':'')+'">'+x+'</div><div class="l">'+r[0]+'</div><div class="v'+(win===2?' win':'')+'">'+y+'</div>';
+    });
+    out.innerHTML=s;
+    if(a===c){v.textContent='اختار لاعبين مختلفين.';w.textContent='';return}
+    var best=score(a)>=score(c)?a:c,oth=best===a?c:a;
+    v.textContent='الترشيح: '+best.web_name+' (تقييم '+rate(best).tot.toFixed(1)+' من ١٠ مقابل '+rate(oth).tot.toFixed(1)+' لـ '+oth.web_name+'). التقييم مبني على ١١ مقياس، أهمها المباريات الجاية ثم ثبات الدقايق ثم القيمة مقابل السعر.';
+    var n=[a,c].filter(function(p){return p.news}).map(function(p){return p.web_name+': '+p.news}).join(' | ');
+    w.textContent=(a.element_type!==c.element_type?'تنبيه: اللاعبين في مراكز مختلفة فمقارنة xG مش عادلة. ':'')+(n?'أخبار: '+n:'');
   }
-  cmp();
+  var byPts=pl.slice().sort(function(a,b){return b.total_points-a.total_points});
+  function picker(inp,box){
+    function show(){var q=key[inp.value]?'':inp.value.trim().toLowerCase();
+      var r=byPts.filter(function(p){return !q||(p.first_name+' '+p.second_name+' '+p.web_name+' '+teams[p.team].name+' '+teams[p.team].short_name).toLowerCase().indexOf(q)>=0}).slice(0,8);
+      box.innerHTML=r.length?r.map(function(p){return '<div class="op" data-k="'+esc(p._k)+'"><b>'+esc(p.web_name)+'</b><small>'+esc(teams[p.team].short_name)+' · '+POS[p.element_type]+' · £'+p.now_cost/10+' · '+p.total_points+' نقطة</small></div>'}).join(''):'<div class="op">مفيش نتائج</div>';
+      box.style.display='block'}
+    inp.onfocus=function(){inp.select();show()};
+    inp.oninput=show;
+    box.onclick=function(e){var o=e.target.closest('.op');if(!o||!o.dataset.k)return;inp.value=o.dataset.k;box.style.display='none';cmp()};
+    document.addEventListener('click',function(e){if(e.target!==inp&&!box.contains(e.target))box.style.display='none'});
+  }
+  picker(i1,document.getElementById('sg1'));picker(i2,document.getElementById('sg2'));cmp();
 
-  // اللاعبين المظلومين
+  // تغير الأسعار
+  var net=function(p){return p.transfers_in_event-p.transfers_out_event};
+  var sorted=pl.filter(function(p){return p.status!=='u'}).sort(function(a,b){return net(b)-net(a)});
+  var mx=Math.max(1,Math.abs(net(sorted[0])),Math.abs(net(sorted[sorted.length-1])));
+  function list(a,up){return a.map(function(p){var n=net(p);
+    return '<div class="pl"><div class="n">'+esc(p.web_name)+'<small>'+esc(teams[p.team].name)+' · £'+(p.now_cost/10)+'</small></div>'
+    +'<div class="bar"><i style="width:'+Math.round(Math.abs(n)/mx*100)+'%;background:var(--'+(up?'up':'down')+')"></i></div>'
+    +'<div class="tag '+(up?'up':'down')+'">'+(n>0?'+':'')+Math.round(n/1000)+'K</div></div>'}).join('')}
+  document.getElementById('rise').innerHTML=list(sorted.slice(0,8),true);
+  document.getElementById('fall').innerHTML=list(sorted.slice(-8).reverse(),false);
+
+  // فريقي
+  var byId={};pl.forEach(function(p){byId[p.id]=p});
+  function chips(t){var s='';gws.slice(0,3).forEach(function(g){var l=by[t][g];
+    if(!l.length)s+='<span class="chip blank">—</span>';
+    l.forEach(function(x){s+='<span class="chip d'+x.d+'">'+esc(x.o)+' '+(x.h?'ب':'خ')+'</span>'})});return s}
   function avail(p){return p.status==='a'&&(p.chance_of_playing_next_round==null||p.chance_of_playing_next_round>=75)}
-  function dfRender(){
-    var pos=+document.getElementById('dpos').value, mx=+document.getElementById('dpr').value*10;
-    var r=pl.filter(function(p){return avail(p)&&+p.selected_by_percent<10&&(!pos||p.element_type===pos)&&p.now_cost<=mx&&p.minutes>=Math.max(1,ev.id-1)*60}).sort(function(a,b){return score(b)-score(a)}).slice(0,12);
-    document.getElementById('dfOut').innerHTML=r.map(function(p){
-      return '<div class="pl"><div class="n"><b class="click" data-id="'+p.id+'">'+esc(p.web_name)+'</b><small>'+esc(teams[p.team].name)+' · '+POS[p.element_type]+' · £'+p.now_cost/10+' · ملكية '+p.selected_by_percent+'%</small></div><div class="chips"><span class="chip d'+Math.round(fdrAvg[p.team])+'">FDR '+fdrAvg[p.team].toFixed(1)+'</span><span class="chip" style="background:var(--line)">تقييم '+score(p).toFixed(1)+'</span></div></div>';
-    }).join('')||'<p>مفيش نتائج.</p>';
-    document.querySelectorAll('#dfOut [data-id]').forEach(function(el){el.onclick=function(){openPlayer(+el.dataset.id)}});
-  }
-  document.getElementById('dpos').onchange=document.getElementById('dpr').onchange=dfRender; dfRender();
-
-  // فريقي + ترشيح الكابتن + التبديلات (بدون معاينة التبديل ولا كارت واتساب)
-  var currentEntry=null, basePicks=[], baseBank=0, simCapId=null, swFilter='all';
-  function nextD(p){var l=by[p.team][gws[0]];if(!l||!l.length)return null;return {d:l.reduce(function(a,x){return a+x.d},0)/l.length,n:l.length,h:l.some(function(x){return x.h}),o:l.map(function(x){return x.o}).join(' و '),s:l.map(function(x){return x.o+(x.h?' ب':' خ')}).join('+')}}
-  function cscore(p){var n=nextD(p);if(!n)return -99;var pt=Math.min(1,p.minutes/(90*Math.max(1,ev.id-1)));return +p.form*1.4+(+p.expected_goals_per_90+ +p.expected_assists_per_90)*10+(5-n.d)*1.2+(n.n-1)*2.5+(n.h?0.6:0)+(+p.points_per_game)*0.6+pt*2+(+p.ep_next||0)*0.8}
-
+  function nextD(p){var l=by[p.team][gws[0]];if(!l.length)return null;
+    return {d:l.reduce(function(a,x){return a+x.d},0)/l.length,n:l.length,h:l.some(function(x){return x.h}),
+      o:l.map(function(x){return x.o}).join(' و '),s:l.map(function(x){return x.o+(x.h?' ب':' خ')}).join('+')}}
+  function cscore(p){var n=nextD(p);if(!n)return -99;var pt=Math.min(1,p.minutes/(90*Math.max(1,ev.id-1)));
+    return +p.form*1.4+(+p.expected_goals_per_90+ +p.expected_assists_per_90)*10+(5-n.d)*1.2+(n.n-1)*2.5+(n.h?0.6:0)+(+p.points_per_game)*0.6+pt*2+(+p.ep_next||0)*0.8}
+  var live={};
   function pcard(p,pk){
-    var warn=!avail(p), red=p.status==='i'||p.status==='s'||p.status==='u';
-    var n=nextD(p), chip=n?'<span class="chip d'+Math.round(n.d)+'">'+esc(n.s)+'</span>':'<span class="chip blank">—</span>';
-    var isCap=(simCapId!=null?pk.element===simCapId:pk.is_captain);
-    var cb=isCap?'<b class="cb">C</b>':pk.is_vice_captain?'<b class="cb v">V</b>':'';
-    var avg=(fdrAvg[p.team]<99?fdrAvg[p.team].toFixed(1):'—');
-    return '<div class="pp" data-id="'+p.id+'"><div class="jr'+(warn?(red?' red':' amb'):'')+'">'+esc(teams[p.team].short_name)+cb+'</div><div class="pn">'+esc(p.web_name)+'</div><div class="ps">'+chip+'<span class="chip blank">FDR '+avg+'</span></div></div>';
+    var warn=!avail(p),red=p.status==='i'||p.status==='s'||p.status==='u'||(p.chance_of_playing_next_round!=null&&p.chance_of_playing_next_round<=25);
+    var n=nextD(p),chip=n?'<span class="chip d'+Math.round(n.d)+'">'+esc(n.s)+'</span>':'<span class="chip blank">—</span>';
+    var cb=pk.is_captain?'<b class="cb">C</b>':pk.is_vice_captain?'<b class="cb v">V</b>':'';
+    return '<div class="pp"><div class="jr'+(warn?(red?' red':' amb'):'')+'">'+esc(teams[p.team].short_name)+cb+'</div><div class="pn">'+esc(p.web_name)+'</div><div class="ps">'+(live[p.id]!=null?'<span class="chip lv">'+(live[p.id]*pk.multiplier)+' نقطة</span>':chip)+'</div></div>';
   }
-
-  function renderTeam(){
-    if(!currentEntry)return;
-    var picks=basePicks.slice().sort(function(a,b){return a.position-b.position});
-    var bank=baseBank;
-    var xi=picks.filter(function(x){return x.position<=11}), bench=picks.filter(function(x){return x.position>11});
-    var avgFdr=(xi.reduce(function(a,x){return a+(fdrAvg[byId[x.element].team]||3)},0)/xi.length).toFixed(2);
-    var rows=[1,2,3,4].map(function(t){
-      return '<div class="pr">'+xi.filter(function(x){return byId[x.element].element_type===t}).map(function(x){return pcard(byId[x.element],x)}).join('')+'</div>';
-    }).join('');
+  function showTeam(en,pk,gw){
+    var picks=pk.picks.slice().sort(function(a,b){return a.position-b.position});
+    var xi=picks.filter(function(x){return x.position<=11}),bench=picks.filter(function(x){return x.position>11});
+    var eh=pk.entry_history,xiP=xi.map(function(x){return byId[x.element]});
+    var liveTot=null;if(Object.keys(live).length){liveTot=xi.reduce(function(a,x){return a+(live[x.element]||0)*x.multiplier},0)-eh.event_transfers_cost}
+    var rows=[1,2,3,4].map(function(t){return '<div class="pr">'+xi.filter(function(x){return byId[x.element].element_type===t}).map(function(x){return pcard(byId[x.element],x)}).join('')+'</div>'}).join('');
+    var fm=[2,3,4].map(function(t){return xiP.filter(function(p){return p.element_type===t}).length}).join('-');
     var bn=bench.map(function(x){return pcard(byId[x.element],x)}).join('');
 
-    // ترشيح الكابتن
-    var xiP=xi.map(function(x){return byId[x.element]});
-    var cands=xiP.filter(avail).sort(function(a,b){return cscore(b)-cscore(a)});
-    var bestCap=cands[0];
-    var curCapPick=picks.find(function(x){return simCapId!=null?x.element===simCapId:x.is_captain})||picks[0];
-    var curCap=byId[curCapPick.element];
-    var bnBest=bestCap?nextD(bestCap):null;
-    var capHtml='';
-    if(bestCap&&bnBest){
-      var conf=Math.min(98,Math.max(55,Math.round(52+cscore(bestCap)*2.3)));
-      capHtml=
-        '<div class="cap-hero">'+
-          '<div class="cap-main">'+
-            '<span class="cap-badge">ترشيح الكابتن · ج'+gws[0]+'</span>'+
-            '<div class="cap-name">'+esc(bestCap.web_name)+' <span class="sub">('+esc(teams[bestCap.team].short_name)+')</span></div>'+
-            '<div class="cap-pills">'+
-              '<span class="pill">الخصم: '+esc(bnBest.o)+(bnBest.h?' (ب)':' (خ)')+'</span>'+
-              '<span class="pill">FDR '+bnBest.d.toFixed(1)+'</span>'+
-              '<span class="pill">فورمة '+bestCap.form+'</span>'+
-              '<span class="pill">xG+xA '+(+bestCap.expected_goals_per_90+ +bestCap.expected_assists_per_90).toFixed(2)+'</span>'+
-            '</div>'+
-            '<div class="meter"><i style="width:'+conf+'%"></i></div>'+
-            '<div class="sw-meta"><span>مؤشر ملاءمة الكابتن: '+conf+'%</span><span>'+(bestCap.id===curCap.id?'يطابق اختيارك الحالي':'أفضل من اختيارك الحالي ('+esc(curCap.web_name)+')')+'</span></div>'+
-            '<div class="share-box"><button class="btn sm" id="applyCapBtn">معاينة ككابتن (C)</button><button class="btn sec sm" id="openBestCap">صفحة اللاعب</button></div>'+
-          '</div>'+
-          '<div class="cap-runners">'+
-            cands.slice(1,4).map(function(p,idx){
-              var nd=nextD(p);
-              return '<div class="runner"><div><b>'+(idx===0?'نائب مقترح · ':'بديل · ')+esc(p.web_name)+'</b><small>'+esc(teams[p.team].short_name)+' · '+(nd?esc(nd.s):'—')+' · فورمة '+p.form+'</small></div><button class="btn sec sm" data-cap="'+p.id+'">جرّب C</button></div>';
-            }).join('')+
-          '</div>'+
-        '</div>';
+    // أحسن كابتن
+    var capPick=picks.filter(function(x){return x.is_captain})[0],cur=byId[capPick.element];
+    var cands=xiP.filter(avail).sort(function(a,b){return cscore(b)-cscore(a)}),capHtml;
+    if(!cands.length||cscore(cands[0])<-50){capHtml='<p>مفيش لاعب متاح عنده مباراة في الجولة الجاية.</p>'}
+    else{
+      var b1=cands[0],n=nextD(b1),r=[],af=xiP.reduce(function(a,p){return a+ +p.form},0)/xiP.length;
+      r.push('الفورمة: '+b1.form+' (متوسط تشكيلتك '+af.toFixed(1)+')');
+      r.push('الجولة الجاية: '+esc(n.o)+(n.h?' بالبيت':' خارج الأرض')+'، صعوبة '+n.d.toFixed(1)+' من ٥'+(n.n>1?'، ودبل جيم ويك ('+n.n+' مباريات) يعني فرص نقاط أكتر':''));
+      r.push('التهديد: xG+xA = '+(+b1.expected_goals_per_90+ +b1.expected_assists_per_90).toFixed(2)+' لكل ٩٠ دقيقة');
+      r.push('متوسط نقاطه '+b1.points_per_game+' في المباراة، ونقاط FPL المتوقعة له '+b1.ep_next);
+      var nc=nextD(cur),why=b1.id===cur.id?'ده نفس اختيارك الحالي، وقرارك سليم.':'اختيارك الحالي '+esc(cur.web_name)+' (فورمة '+cur.form+'، '+(nc?'مباراته '+esc(nc.o)+' صعوبة '+nc.d.toFixed(1):'مفيش مباراة له')+') ترتيبه أقل.';
+      capHtml='<div class="best">'+esc(b1.web_name)+' <span class="fm">'+esc(teams[b1.team].name)+'</span></div><p><b>ليه هو؟</b></p><ul>'+r.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><p>'+why+'</p>'
+        +(cands[1]?'<p>نائب الكابتن المقترح: <b>'+esc(cands[1].web_name)+'</b></p>':'')
+        +'<small class="fm">الترشيح من الأرقام بس، ومش بيعرف التشكيلة المتوقعة أو مين بيضرب الجزاءات.</small>';
     }
 
-    // التبديلات المقترحة
+    // التبديلات
     var inSq={},cnt={};picks.forEach(function(x){var p=byId[x.element];inSq[p.id]=1;cnt[p.team]=(cnt[p.team]||0)+1});
     var pool=pl.filter(function(p){return !inSq[p.id]&&avail(p)&&p.minutes>=Math.max(1,ev.id-1)*60});
     var opts=[];
     picks.forEach(function(x){
-      var O=byId[x.element], fl=!avail(O), cd=[];
+      var O=byId[x.element],fl=!avail(O),best=null,cd=[];
       if(x.position>11&&!fl)return;
       pool.forEach(function(R){
-        if(R.element_type!==O.element_type||R.now_cost>O.now_cost+bank)return;
+        if(R.element_type!==O.element_type||R.now_cost>O.now_cost+eh.bank)return;
         if(R.team!==O.team&&cnt[R.team]>=3)return;
         cd.push({O:O,R:R,g:score(R)-score(O),fl:fl});
       });
-      cd.sort(function(a,b){return b.g-a.g});
-      var best=cd[0];
-      if(best&&(best.fl||best.g>=0.6))opts.push(best);
+      cd.sort(function(a,b){return b.g-a.g});best=cd[0];if(best)best.alts=cd.slice(1,3).map(function(c){return c.R});
+      if(best&&(best.fl||best.g>=0.8))opts.push(best);
     });
-    if(swFilter==='flags')opts=opts.filter(function(o){return o.fl});
     opts.sort(function(a,b){return (b.fl-a.fl)||(b.g-a.g)});
-    var usedR={}, sw=[];
+    var usedR={},sw=[];
     opts.forEach(function(o){if(sw.length<3&&!usedR[o.R.id]){usedR[o.R.id]=1;sw.push(o)}});
-
-    var swHtml=sw.length?
-      '<div class="sw-grid">'+sw.map(function(o){
-        var diff=(o.R.now_cost-o.O.now_cost)/10;
-        var pct=Math.min(100,Math.max(18,Math.round(50+o.g*18)));
-        return '<div class="sw-card">'+
-          '<div class="sw-top"><div class="sw-pair"><span class="out">'+esc(o.O.web_name)+'</span> ← <span class="in">'+esc(o.R.web_name)+'</span></div><span class="delta-pill'+(o.fl?' flag':'')+'">'+(o.fl?'إصابة/شك':'+'+o.g.toFixed(1)+' تقييم')+'</span></div>'+
-          '<div class="sw-meta"><span>£'+(o.O.now_cost/10)+' → £'+(o.R.now_cost/10)+' ('+(diff<=0?'يوفر £'+Math.abs(diff).toFixed(1):'يزود £'+diff.toFixed(1))+')</span><span>FDR '+fdrAvg[o.R.team].toFixed(1)+'</span></div>'+
-          '<div class="meter"><i style="width:'+pct+'%"></i></div>'+
-          '<ul class="sw-reasons">'+
-            (o.fl?'<li>'+esc(o.O.news||'غير متاح للعب')+'</li>':'')+
-            '<li>الفورمة: '+o.R.form+' مقابل '+o.O.form+'</li>'+
-            '<li>تقييم المركز: '+score(o.R).toFixed(1)+' مقابل '+score(o.O).toFixed(1)+'</li>'+
-          '</ul>'+
-          '<div class="sw-actions">'+
-            '<button class="btn sec sm" data-pinfo="'+o.R.id+'">تفاصيل</button>'+
-          '</div>'+
-        '</div>';
-      }).join('')+'</div>'
-      :'<p class="sub">مفيش تبديلات ملحة بالفلتر الحالي.</p>';
+    function av(t){return fdrAvg[t]<99?fdrAvg[t].toFixed(1):'—'}
+    function fxChips(p){var h='';gws.forEach(function(g){var l=by[p.team][g];
+      h+='<div class="fg"><small>ج'+g+'</small>'+(l.length?l.map(function(x){return '<span class="chip d'+x.d+'">'+esc(x.o)+' '+(x.h?'ب':'خ')+'</span>'}).join(''):'<span class="chip blank">—</span>')+'</div>'});
+      return '<div class="fgs">'+h+'</div>'}
+    function swCard(o,i){
+      var O=o.O,R=o.R,rr=rate(R),ro=rate(O);
+      var ms=MET.filter(function(m){return rr.parts[m.k]!=null&&ro.parts[m.k]!=null}).map(function(m){return {m:m,d:(rr.parts[m.k]-ro.parts[m.k])*m.w}});
+      var top=ms.slice().sort(function(x,y){return y.d-x.d}).filter(function(x){return x.d>0}).slice(0,3);
+      var why=(o.fl?'<li class="down">'+esc(O.web_name)+': '+esc(O.news||'مش متاح')+'</li>':'')+top.map(function(x){return '<li>'+x.m.n+': <b>'+x.m.s(R)+'</b> مقابل '+x.m.s(O)+'</li>'}).join('');
+      function cell(v,sc,win){return '<td class="'+(win?'w':'')+'"><div class="mv">'+v+'</div><div class="mb"><i style="width:'+Math.round(sc*10)+'%"></i></div></td>'}
+      var rows=ms.map(function(x){var m=x.m,a=ro.parts[m.k],c=rr.parts[m.k];return '<tr><td>'+m.n+'</td>'+cell(m.s(O),a,a>c)+cell(m.s(R),c,c>a)+'</tr>'}).join('');
+      var tbl='<div class="scroll"><table class="ct"><tr><th></th><th>'+esc(O.web_name)+'</th><th>'+esc(R.web_name)+'</th></tr>'+rows
+        +'<tr class="tot"><td>التقييم من ١٠</td><td class="'+(ro.tot>rr.tot?'w':'')+'">'+ro.tot.toFixed(1)+'</td><td class="'+(rr.tot>ro.tot?'w':'')+'">'+rr.tot.toFixed(1)+'</td></tr></table></div>';
+      var alts=(o.alts||[]).map(function(a){return esc(a.web_name)+' ('+esc(teams[a.team].short_name)+'، £'+a.now_cost/10+'، تقييم '+rate(a).tot.toFixed(1)+')'}).join(' • ');
+      return '<div class="sw"><h3>بيع '+esc(O.web_name)+' واشتري '+esc(R.web_name)+'</h3>'
+        +'<div class="fm">£'+O.now_cost/10+' ← £'+R.now_cost/10+' · تقييم '+ro.tot.toFixed(1)+' ← '+rr.tot.toFixed(1)+'</div>'
+        +'<p style="margin:8px 0 2px"><b>ليه؟</b></p><ul class="ins">'+why+'</ul>'
+        +'<div class="fxrow"><b>'+esc(O.web_name)+'</b> <span class="fm">'+esc(teams[O.team].short_name)+' · متوسط الصعوبة '+av(O.team)+'</span>'+fxChips(O)+'</div>'
+        +'<div class="fxrow"><b>'+esc(R.web_name)+'</b> <span class="fm">'+esc(teams[R.team].short_name)+' · متوسط الصعوبة '+av(R.team)+'</span>'+fxChips(R)+'</div>'
+        +'<details'+(i===0?' open':'')+'><summary>مقارنة المقاييس</summary>'+tbl+'</details>'
+        +(alts?'<div class="alts">بدائل تانية في نفس المركز: '+alts+'</div>':'')+'</div>';
+    }
+    var swHtml=sw.length?sw.map(swCard).join('')+'<small class="fm">كل اقتراح محسوب لوحده على رصيدك £'+eh.bank/10+'. سعر البيع الفعلي ممكن يختلف شوية. ب = بالبيت، خ = خارج الأرض، والألوان من الأسهل (أخضر) للأصعب (أحمر).</small>'
+      :'<p>تشكيلتك سليمة ومفيش تبديل واضح يستاهل في حدود رصيدك.</p>';
+    swHtml+='<details><summary>إزاي بنحسب التقييم؟</summary><p class="fm">كل لاعب بنقارنه بباقي لاعبين مركزه وبناخد ترتيبه من ١٠ في كل مقياس، وبعدين متوسط بوزن لكل مقياس:</p><ul>'+MET.map(function(m){return '<li>'+m.n+' — وزن '+m.w+(m.d?' (للحراس والمدافعين بس)':'')+'</li>'}).join('')+'</ul><p class="fm">ده تقييم بالأرقام بس. مش بيعرف أخبار المدرب أو التشكيلة المتوقعة، فراجعها قبل الديدلاين.</p></details>';
 
     document.getElementById('myOut').innerHTML=
-      '<div class="card">'+
-        '<h2 style="margin-top:0">'+esc(currentEntry.name)+'</h2>'+
-        '<div class="stats"><div>الترتيب<b>'+(currentEntry.summary_overall_rank||0).toLocaleString('ar-EG')+'</b></div><div>النقاط<b>'+currentEntry.summary_overall_points+'</b></div><div>الرصيد<b>£'+(bank/10).toFixed(1)+'</b></div><div>متوسط FDR<b>'+avgFdr+'</b></div></div>'+
-        '<div class="pitch">'+rows+'</div><div class="benchbox"><div class="pr">'+bn+'</div></div>'+
-      '</div>'+
-      '<div class="card">'+capHtml+'</div>'+
-      '<div class="card">'+
-        '<div class="sw-toolbar"><h2 style="margin:0">تبديلات مقترحة</h2><div style="display:flex;gap:6px"><button class="btn sec sm '+(swFilter==='all'?'active':'')+'" id="fltAll">الكل</button><button class="btn sec sm '+(swFilter==='flags'?'active':'')+'" id="fltFlags">إصابات وشكوك</button></div></div>'+
-        swHtml+
-      '</div>';
-
-    document.querySelectorAll('#myOut .pp[data-id]').forEach(function(el){el.onclick=function(){openPlayer(+el.dataset.id)}});
-    document.querySelectorAll('#myOut [data-pinfo]').forEach(function(el){el.onclick=function(){openPlayer(+el.dataset.pinfo)}});
-    document.querySelectorAll('#myOut [data-cap]').forEach(function(el){el.onclick=function(){simCapId=+el.dataset.cap;renderTeam()}});
-    var ac=document.getElementById('applyCapBtn'); if(ac&&bestCap)ac.onclick=function(){simCapId=bestCap.id;renderTeam()};
-    var ob=document.getElementById('openBestCap'); if(ob&&bestCap)ob.onclick=function(){openPlayer(bestCap.id)};
-    document.getElementById('fltAll').onclick=function(){swFilter='all';renderTeam()};
-    document.getElementById('fltFlags').onclick=function(){swFilter='flags';renderTeam()};
+     '<div class="card"><h2 style="margin-top:0">'+esc(en.name)+'</h2><p class="sub">المدير: '+esc(en.player_first_name+' '+en.player_last_name)+' — التشكيلة زي ما كانت في الجولة '+gw+'. الجولة الجاية: ج'+gws[0]+'</p>'
+     +'<div class="stats"><div>الترتيب العام<b>'+(en.summary_overall_rank||0).toLocaleString('ar-EG')+'</b></div><div>النقاط<b>'+en.summary_overall_points+'</b></div>'+(liveTot!=null?'<div>نقاط الجولة لايف<b>'+liveTot+'</b></div>':'')+'<div>الرصيد<b>£'+(eh.bank/10)+'</b></div><div>قيمة الفريق<b>£'+(eh.value/10)+'</b></div></div>'
+     +'<div class="fm">التشكيلة '+fm+' — اللون على المباراة: أخضر = سهلة، أحمر = صعبة. إطار أحمر/أصفر = إصابة أو شك.</div>'
+     +'<div class="pitch">'+rows+'</div>'
+     +'<div class="benchbox"><div class="fm" style="padding:0 10px 6px">الدكة</div><div class="pr">'+bn+'</div></div></div>'
+     +'<div class="card rec"><h2>أحسن كابتن للجولة الجاية</h2>'+capHtml+'</div>'
+     +'<div class="card rec"><h2>تبديلات مقترحة</h2>'+swHtml+'</div>';
   }
-
   function loadTeam(id){
-    var out=document.getElementById('myOut'); out.innerHTML='<p class="sub">بيحمّل...</p>';
-    var cur=b.events.find(function(e){return e.is_current}); var gw=cur?cur.id:Math.max(1,ev.id-1);
-    Promise.all([get('/api/entry/'+id),get('/api/picks/'+id+'/'+gw)]).then(function(r){
-      currentEntry=r[0]; basePicks=r[1].picks.slice(); baseBank=r[1].entry_history.bank||0;
-      simCapId=null;
-      renderTeam();
-      try{localStorage.setItem('fplTeamId',id)}catch(e){}
-    }).catch(function(e){out.innerHTML='<div class="err">تعذر تحميل الفريق ('+esc(e.message)+').</div>'});
+    var out=document.getElementById('myOut');out.innerHTML='<p class="sub">بيحمّل فريقك...</p>';
+    var cur=b.events.find(function(e){return e.is_current});var gw=cur?cur.id:Math.max(1,ev.id-1);
+    Promise.all([get('/api/entry/'+id),get('/api/picks/'+id+'/'+gw),get('/api/live/'+gw).catch(function(){return null})]).then(function(r){
+      live={};if(r[2]&&cur&&!cur.finished)r[2].elements.forEach(function(e){live[e.id]=e.stats.total_points});showTeam(r[0],r[1],gw);try{localStorage.setItem('fplTeamId',id)}catch(e){}
+    }).catch(function(e){
+      out.innerHTML='<div class="err">'+(/404/.test(e.message)?'الرقم ده مش موجود. اتأكد منه من رابط صفحة Points.':'حصلت مشكلة في تحميل الفريق ('+esc(e.message)+'). جرب تاني بعد شوية.')+'</div>';
+    });
   }
   var tid=document.getElementById('tid');
-  document.getElementById('tgo').onclick=function(){var v=tid.value.trim();if(/^\d{1,9}$/.test(v))loadTeam(v)};
+  document.getElementById('tgo').onclick=function(){var v=tid.value.trim();if(/^\d{1,9}$/.test(v))loadTeam(v);else document.getElementById('myOut').innerHTML='<div class="err">اكتب رقم الفريق (أرقام بس).</div>'};
+  tid.onkeydown=function(e){if(e.key==='Enter')document.getElementById('tgo').click()};
   try{var saved=localStorage.getItem('fplTeamId');if(saved){tid.value=saved;loadTeam(saved)}}catch(e){}
 
   var lid=document.getElementById('lid');
-  document.getElementById('lgo').onclick=function(){
-    var v=lid.value.trim(), m=v.match(/leagues\/(\d{1,9})/); if(m)v=m[1];
-    if(!/^\d{1,9}$/.test(v))return;
-    var out=document.getElementById('lgOut'); out.innerHTML='<p class="sub">بيحمّل الدوري...</p>';
-    get('/api/league/'+v).then(function(d){
+  function loadLeague(id){
+    var out=document.getElementById('lgOut');out.innerHTML='<p class="sub">بيحمّل الدوري...</p>';
+    var cur=b.events.find(function(e){return e.is_current});var gw=cur?cur.id:Math.max(1,ev.id-1);
+    get('/api/league/'+id).then(function(d){
       var rs=d.standings.results.slice(0,10);
-      out.innerHTML='<div class="card"><h2 style="margin-top:0">'+esc(d.league.name)+'</h2><div class="scroll"><table><tr><th>#</th><th>الفريق</th><th>الجولة</th><th>الإجمالي</th></tr>'+
-        rs.map(function(r){return '<tr><td>'+r.rank+'</td><td class="team">'+esc(r.entry_name)+'</td><td class="avg">'+r.event_total+'</td><td class="avg">'+r.total+'</td></tr>'}).join('')+'</table></div></div>';
-    }).catch(function(e){out.innerHTML='<div class="err">تعذر تحميل الدوري ('+esc(e.message)+').</div>'});
-  };
+      return Promise.all(rs.map(function(r){return get('/api/picks/'+r.entry+'/'+gw).catch(function(){return null})})).then(function(pks){
+        var tally={};
+        var h='<div class="card"><h2 style="margin-top:0">'+esc(d.league.name)+'</h2><div class="scroll"><table style="min-width:420px"><tr><th>#</th><th>الفريق</th><th>الكابتن</th><th>الجولة</th><th>الإجمالي</th></tr>';
+        rs.forEach(function(r,i){var c='—',pk=pks[i];
+          if(pk){var cp=pk.picks.filter(function(x){return x.is_captain})[0];if(cp){c=byId[cp.element].web_name;tally[c]=(tally[c]||0)+1}}
+          var mv=r.last_rank&&r.last_rank!==r.rank?(r.rank<r.last_rank?'<span class="up">▲</span>':'<span class="down">▼</span>'):'';
+          h+='<tr><td>'+r.rank+' '+mv+'</td><td class="team">'+esc(r.entry_name)+'<br><small style="color:var(--muted)">'+esc(r.player_name)+'</small></td><td>'+esc(c)+'</td><td class="avg">'+r.event_total+'</td><td class="avg">'+r.total+'</td></tr>'});
+        h+='</table></div>';
+        var tk=Object.keys(tally).sort(function(a,b){return tally[b]-tally[a]});
+        if(tk.length)h+='<p class="sub" style="margin-top:12px">كباتن أول ١٠: '+tk.map(function(k){return esc(k)+' ('+tally[k]+')'}).join('، ')+'</p>';
+        out.innerHTML=h+'</div>';try{localStorage.setItem('fplLeagueId',id)}catch(e){}
+      })}).catch(function(e){out.innerHTML='<div class="err">'+(/404/.test(e.message)?'الدوري ده مش موجود. اتأكد من الرقم.':'مشكلة في تحميل الدوري ('+esc(e.message)+').')+'</div>'});
+  }
+  document.getElementById('lgo').onclick=function(){var v=lid.value.trim(),m=v.match(/leagues\/(\d{1,9})/);if(m)v=m[1];
+    if(/^\d{1,9}$/.test(v)){lid.value=v;loadLeague(v)}else document.getElementById('lgOut').innerHTML='<div class="err">اكتب رقم الدوري أو الصق رابطه.</div>'};
+  try{var sl=localStorage.getItem('fplLeagueId');if(sl)lid.value=sl}catch(e){}
 
+  function dfRender(){
+    var pos=+document.getElementById('dpos').value,mx=+document.getElementById('dpr').value*10;
+    var r=pl.filter(function(p){return avail(p)&&+p.selected_by_percent<10&&(!pos||p.element_type===pos)&&p.now_cost<=mx&&p.minutes>=Math.max(1,ev.id-1)*60}).sort(function(a,b){return score(b)-score(a)}).slice(0,10);
+    document.getElementById('dfOut').innerHTML=r.map(function(p){
+      return '<div class="pl"><div class="n">'+esc(p.web_name)+'<small>'+esc(teams[p.team].name)+' · '+POS[p.element_type]+' · £'+p.now_cost/10+' · ملكية '+p.selected_by_percent+'%</small></div><div class="chips"><span class="chip d'+Math.round(fdrAvg[p.team])+'">صعوبة '+fdrAvg[p.team].toFixed(1)+'</span><span class="chip" style="background:var(--line)">فورمة '+p.form+'</span></div></div>'}).join('')||'<p>مفيش نتائج بالفلاتر دي.</p>';
+  }
+  document.getElementById('dpos').onchange=document.getElementById('dpr').onchange=dfRender;dfRender();
   var tabs=document.querySelectorAll('.tabs button');
   tabs.forEach(function(t){t.onclick=function(){tabs.forEach(function(x){x.setAttribute('aria-selected',x===t);document.getElementById(x.dataset.t).hidden=x!==t})}});
 }
