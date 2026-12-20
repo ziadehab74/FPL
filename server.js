@@ -9,7 +9,7 @@ const cache = {};
 
 async function getFpl(p) {
   const hit = cache[p];
-  if (hit && Date.now() - hit.t < TTL) return hit.d;
+  if (hit && Date.now() - hit.t < (p.includes('/live/') ? 60000 : TTL)) return hit.d;
   const r = await fetch(BASE + p, { headers: { 'User-Agent': 'Mozilla/5.0 fpl-helper' } });
   if (!r.ok) { const e = new Error('FPL ' + r.status); e.status = r.status; throw e; }
   const d = await r.text();
@@ -25,6 +25,10 @@ function fplPath(url) {
   if (m) return '/entry/' + m[1] + '/';
   m = url.match(/^\/api\/picks\/(\d{1,9})\/(\d{1,2})$/);
   if (m) return '/entry/' + m[1] + '/event/' + m[2] + '/picks/';
+  m = url.match(/^\/api\/live\/(\d{1,2})$/);
+  if (m) return '/event/' + m[1] + '/live/';
+  m = url.match(/^\/api\/league\/(\d{1,9})$/);
+  if (m) return '/leagues-classic/' + m[1] + '/standings/';
   return null;
 }
 
